@@ -17,7 +17,7 @@ class Vector2D:
         return Vector2D(self.x + other.x, self.y + other.y)
 
     def __sub__(self, other: Vector2D) -> Vector2D:
-        return Vector2D(self.x - other.x, self.y - other.y)
+        return Vector2D(self.x - other.x, self.gy - other.y)
 
     def __mul__(self, scalar: float) -> Vector2D:
         return Vector2D(self.x * scalar, self.y * scalar)
