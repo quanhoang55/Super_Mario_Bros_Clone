@@ -1,0 +1,38 @@
+{
+  "modes": [
+    {
+      "mode_id": "campaign",
+      "name": "Campaign",
+      "description": "Journey across Worlds 1-1 through 1-8 to defeat King Bowser.",
+      "level_ids": [
+        "level_1",
+        "level_2",
+        "level_3",
+        "level_4",
+        "level_5_boss",
+        "level_6",
+        "level_7",
+        "level_8_final_boss"
+      ]
+    },
+    {
+      "mode_id": "boss_rush",
+      "name": "Boss Rush",
+      "description": "Gauntlet of 4 escalating Bowser encounters across Worlds 1-5 and 1-8.",
+      "level_ids": ["level_5_boss", "level_8_final_boss"],
+      "boss_rush_stages": 4
+    },
+    {
+      "mode_id": "time_attack",
+      "name": "Time Attack",
+      "description": "Speedrun Worlds 1-1 and 1-3 under strict timers for Gold/Silver/Bronze medals.",
+      "level_ids": ["level_1", "level_3"],
+      "time_limit_override": 90.0,
+      "medal_thresholds": {
+        "GOLD": 35.0,
+        "SILVER": 55.0,
+        "BRONZE": 80.0
+      }
+    }
+  ]
+}

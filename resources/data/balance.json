@@ -1,0 +1,30 @@
+{
+  "tile_size": 32,
+  "gravity": 1550.0,
+  "max_fall_speed": 740.0,
+  "player_walk_speed": 205.0,
+  "player_run_speed": 305.0,
+  "player_accel": 1400.0,
+  "player_friction": 1150.0,
+  "player_jump_velocity": 735.0,
+  "player_stomp_bounce": 385.0,
+  "invincible_duration": 2.0,
+  "star_duration": 10.0,
+  "freeze_duration": 6.0,
+  "fireball_speed": 340.0,
+  "iceball_speed": 310.0,
+  "bowser_hp": 5,
+  "bowser_enrage_ratio": 0.3,
+  "default_time_limit": 300.0,
+  "scores": {
+    "coin": 200,
+    "goomba": 100,
+    "koopa": 150,
+    "fly_koopa": 250,
+    "fire_koopa": 250,
+    "piranha": 200,
+    "hammer_bro": 500,
+    "bowser": 5000,
+    "powerup": 1000
+  }
+}
