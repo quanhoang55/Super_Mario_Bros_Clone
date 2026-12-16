@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "level_id": "level_2",
+  "mode_id": "campaign",
+  "score": 2100,
+  "coins": 0,
+  "lives": 3,
+  "time_left": 290.5500000000086,
+  "camera_x": 251.8472222222224,
+  "player": {
+    "x": 571.8472222222224,
+    "y": 368.0,
+    "vx": 0.0,
+    "vy": 0.0,
+    "form": "FIRE",
+    "facing": 1,
+    "invincible_timer": 0.0,
+    "star_timer": 0.0
+  },
+  "enemies": [
+    {
+      "enemy_type": "piranha",
+      "x": 704.0,
+      "y": 346.3,
+      "vx": 0.0,
+      "vy": 0.0,
+      "state": "PATROL",
+      "hp": 1,
+      "frozen_timer": 0.0,
+      "freeze_count": 0,
+      "facing": -1
+    },
+    {
+      "enemy_type": "piranha",
+      "x": 1024.0,
+      "y": 266.56666666666666,
+      "vx": 0.0,
+      "vy": 0.0,
+      "state": "PATROL",
+      "hp": 1,
+      "frozen_timer": 0.0,
+      "freeze_count": 0,
+      "facing": -1
+    },
+    {
+      "enemy_type": "koopa",
+      "x": 1239.25,
+      "y": 364.05555555555554,
+      "vx": -75.0,
+      "vy": 180.83333333333334,
+      "state": "PATROL",
+      "hp": 1,
+      "frozen_timer": 0.0,
+      "freeze_count": 0,
+      "facing": -1
+    },
+    {
+      "enemy_type": "piranha",
+      "x": 1600.0,
+      "y": 288.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "state": "PATROL",
+      "hp": 1,
+      "frozen_timer": 0.0,
+      "freeze_count": 0,
+      "facing": -1
+    },
+    {
+      "enemy_type": "goomba",
+      "x": 2016.0,
+      "y": 384.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "state": "PATROL",
+      "hp": 1,
+      "frozen_timer": 0.0,
+      "freeze_count": 0,
+      "facing": -1
+    }
+  ],
+  "triggered_blocks": [
+    [
+      12,
+      8
+    ],
+    [
+      14,
+      8
+    ]
+  ],
+  "boss_rush_stage": 0,
+  "level_start_score": 0
+}
