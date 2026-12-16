@@ -1,17 +1,32 @@
 [project]
 name = "super-mario-bros-clone"
 version = "0.1.0"
-description = "Add your description here"
+description = "Super Mario Bros clone built with Clean Architecture and Pygame"
 readme = "README.md"
 authors = [
     { name = "quanhoang55", email = "quanhoang1026@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pygame>=2.6.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
 
 [project.scripts]
-super-mario-bros-clone = "super_mario_bros_clone:main"
+super-mario-bros-clone = "source.app.bootstrap:run"
 
 [build-system]
-requires = ["uv_build>=0.12.19,<0.13.0"]
+requires = ["uv_build>=0.12.19,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "."
+module-name = "source"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"
