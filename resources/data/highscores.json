@@ -31,6 +31,26 @@
       "recorded_at": "2026-11-29T13:31:22+00:00"
     },
     {
+      "player_name": "quan",
+      "score": 7270,
+      "mode_id": "campaign",
+      "level_id": "level_2",
+      "clear_time": 77.95,
+      "medal": "NONE",
+      "enemies_defeated": 7,
+      "recorded_at": "2026-12-16T10:42:39+00:00"
+    },
+    {
+      "player_name": "quan",
+      "score": 6860,
+      "mode_id": "campaign",
+      "level_id": "level_1",
+      "clear_time": 53.65,
+      "medal": "NONE",
+      "enemies_defeated": 5,
+      "recorded_at": "2026-12-16T10:41:18+00:00"
+    },
+    {
       "player_name": "MARIO",
       "score": 6600,
       "mode_id": "campaign",
@@ -79,26 +99,6 @@
       "medal": "NONE",
       "enemies_defeated": 4,
       "recorded_at": "2026-11-29T13:27:36+00:00"
-    },
-    {
-      "player_name": "MARIO",
-      "score": 3200,
-      "mode_id": "campaign",
-      "level_id": "level_6",
-      "clear_time": 0.0,
-      "medal": "NONE",
-      "enemies_defeated": 0,
-      "recorded_at": "2026-11-27T16:12:00+00:00"
-    },
-    {
-      "player_name": "MARIO",
-      "score": 3200,
-      "mode_id": "campaign",
-      "level_id": "level_6",
-      "clear_time": 0.0,
-      "medal": "NONE",
-      "enemies_defeated": 0,
-      "recorded_at": "2026-11-27T16:12:34+00:00"
     }
   ],
   "boss_rush": [],

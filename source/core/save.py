@@ -130,6 +130,7 @@ class SaveGame:
     enemies: list[EnemySnapshot] = field(default_factory=list)
     triggered_blocks: list[tuple[int, int]] = field(default_factory=list)
     boss_rush_stage: int = 0
+    level_start_score: int = 0
 
     def validate(self) -> None:
         """Validate schema version and domain constraints."""
@@ -160,6 +161,7 @@ class SaveGame:
             "enemies": [enemy.to_dict() for enemy in self.enemies],
             "triggered_blocks": [[bx, by] for bx, by in self.triggered_blocks],
             "boss_rush_stage": self.boss_rush_stage,
+            "level_start_score": self.level_start_score,
         }
 
     @classmethod
@@ -228,6 +230,7 @@ class SaveGame:
                 enemies=enemies,
                 triggered_blocks=triggered,
                 boss_rush_stage=int(data.get("boss_rush_stage", 0)),
+                level_start_score=max(0, int(data.get("level_start_score", 0))),
             )
             save.validate()
             return save

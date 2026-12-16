@@ -12,7 +12,12 @@ from source.core.entities.base import Direction, EnemyState, GameState
 from source.core.entities.enemy import EnemyEntity
 from source.core.entities.items import ItemEntity
 from source.core.entities.player import PlayerEntity
-from source.core.entities.projectiles import FireBall, FireStick, IceBall, ProjectileEntity
+from source.core.entities.projectiles import (
+    FireBall,
+    FireStick,
+    IceBall,
+    ProjectileEntity,
+)
 from source.core.entities.registry import create_enemy, create_item
 from source.core.level import BalanceConfig, CameraWindow, Checkpoint, LevelData
 from source.core.math2d import Vector2D
@@ -103,6 +108,8 @@ class GameSession:
         self._frame_events: list[str] = []
         self._respawn_delay: float = 0.0
         self.victory_reason: str = ""
+        self._level_start_score: int = 0
+        self.player_label: str = "GUEST"
 
         self._populate_level_entities()
 
@@ -158,6 +165,11 @@ class GameSession:
     def remaining_time(self, value: float) -> None:
         self._remaining_time = max(0.0, float(value))
 
+    @property
+    def level_score(self) -> int:
+        """Points earned within the current level (excluding carried-over campaign score)."""
+        return max(0, self.player.score - self._level_start_score)
+
     # --- Level Setup & Reset ---
 
     def _build_player(self, spawn: Vector2D) -> PlayerEntity:
@@ -207,9 +219,11 @@ class GameSession:
         self._active_spawn = spawn
         if preserve_player_stats:
             self.player.reset_for_respawn(spawn, keep_form=True)
+            self._level_start_score = self.player.score
         else:
             self.player = self._build_player(spawn)
             self.enemies_defeated = 0
+            self._level_start_score = 0
 
         self.camera = CameraWindow()
         self.camera.update(self.player.position.x, self.level.tile_map.pixel_width, 0.0)
@@ -272,13 +286,19 @@ class GameSession:
         pts = base_points * total_mult
         self.emit_event(
             "score_popup",
-            {"x": self.player.position.x, "y": self.player.position.y - 12.0, "score": pts},
+            {
+                "x": self.player.position.x,
+                "y": self.player.position.y - 12.0,
+                "score": pts,
+            },
         )
         return pts
 
     def activate_checkpoint(self, checkpoint: Checkpoint) -> None:
         idx = self.level.checkpoints.index(checkpoint)
-        self.level.checkpoints[idx] = Checkpoint(checkpoint.x, checkpoint.y, reached=True)
+        self.level.checkpoints[idx] = Checkpoint(
+            checkpoint.x, checkpoint.y, reached=True
+        )
         self._active_spawn = Vector2D(checkpoint.x, checkpoint.y)
         self.emit_event("checkpoint_reached", {"x": checkpoint.x, "y": checkpoint.y})
 
@@ -360,7 +380,8 @@ class GameSession:
         # Check if Bowser was defeated by HP == 0
         if self.level.is_boss_level:
             boss_alive = any(
-                e.active and e.boss_status() is not None and e.hp > 0 for e in self._enemies
+                e.active and e.boss_status() is not None and e.hp > 0
+                for e in self._enemies
             )
             if not boss_alive and self.state == GameState.PLAYING:
                 self.trigger_victory("boss_defeated")
@@ -377,7 +398,10 @@ class GameSession:
     def _tick_dead_player(self, dt: float) -> None:
         self.player.velocity = Vector2D(
             0.0,
-            min(self.balance.max_fall_speed, self.player.velocity.y + self.balance.gravity * dt),
+            min(
+                self.balance.max_fall_speed,
+                self.player.velocity.y + self.balance.gravity * dt,
+            ),
         )
         self.player.position = self.player.position + self.player.velocity * dt
         self._respawn_delay += dt
@@ -387,7 +411,9 @@ class GameSession:
                 self.state = GameState.GAME_OVER
             else:
                 self.player.reset_for_respawn(self._active_spawn, keep_form=False)
-                self.camera.update(self.player.position.x, self.level.tile_map.pixel_width, 0.0)
+                self.camera.update(
+                    self.player.position.x, self.level.tile_map.pixel_width, 0.0
+                )
 
     def _tick_player(self, inp: InputState, dt: float) -> None:
         self.player.handle_input(inp, dt)
@@ -404,13 +430,17 @@ class GameSession:
             spawn_pos = Vector2D(spawn_x, self.player.aabb.center_y - 6.0)
             if proj_kind == "fireball":
                 self.spawn_projectile(
-                    FireBall(spawn_pos, self.player.facing, speed=self.balance.fireball_speed)
+                    FireBall(
+                        spawn_pos, self.player.facing, speed=self.balance.fireball_speed
+                    )
                 )
                 self.player.shoot_cooldown = 0.25
                 self.player.request_sfx("fireball")
             elif proj_kind == "iceball":
                 self.spawn_projectile(
-                    IceBall(spawn_pos, self.player.facing, speed=self.balance.iceball_speed)
+                    IceBall(
+                        spawn_pos, self.player.facing, speed=self.balance.iceball_speed
+                    )
                 )
                 self.player.shoot_cooldown = 0.28
                 self.player.request_sfx("fireball")
@@ -522,7 +552,9 @@ class GameSession:
     def _resolve_interactions(self, inp: InputState, dt: float) -> None:
         # Player vs Enemies
         for enemy in self._enemies:
-            self.rule_engine.resolve_player_enemy_collision(self.player, enemy, self, dt)
+            self.rule_engine.resolve_player_enemy_collision(
+                self.player, enemy, self, dt
+            )
 
         # Enemy vs Enemy (sliding shells / ice blocks)
         n_enemies = len(self._enemies)
@@ -543,19 +575,27 @@ class GameSession:
         for proj in self._projectiles:
             for enemy in self._enemies:
                 self.rule_engine.resolve_projectile_enemy_collision(proj, enemy, self)
-            self.rule_engine.resolve_projectile_player_collision(proj, self.player, self)
+            self.rule_engine.resolve_projectile_player_collision(
+                proj, self.player, self
+            )
 
         # Player vs Items
         for item in self._items:
             self.rule_engine.resolve_player_item_collision(self.player, item, self)
 
         # Level hazards & win triggers
-        self.rule_engine.resolve_level_hazards_and_goals(self.player, self._fire_sticks, inp, self)
+        self.rule_engine.resolve_level_hazards_and_goals(
+            self.player, self._fire_sticks, inp, self
+        )
 
     def _cleanup_entities(self) -> None:
         h = self.level.tile_map.pixel_height
-        self._enemies = [e for e in self._enemies if e.active and e.position.y <= h + 128.0]
-        self._items = [it for it in self._items if it.active and it.position.y <= h + 128.0]
+        self._enemies = [
+            e for e in self._enemies if e.active and e.position.y <= h + 128.0
+        ]
+        self._items = [
+            it for it in self._items if it.active and it.position.y <= h + 128.0
+        ]
         self._projectiles = [
             p
             for p in self._projectiles
@@ -578,6 +618,7 @@ class GameSession:
             enemies=[e.to_snapshot() for e in self._enemies if e.active],
             triggered_blocks=sorted(self.level.tile_map.triggered_blocks),
             boss_rush_stage=self.boss_rush_stage,
+            level_start_score=self._level_start_score,
         )
 
     def load_from_save(self, save_game: SaveGame) -> None:
@@ -588,6 +629,7 @@ class GameSession:
             boss_rush_stage=save_game.boss_rush_stage,
         )
         self.player.score = save_game.score
+        self._level_start_score = min(save_game.score, save_game.level_start_score)
         # Restore exact coins and lives without rollover interference
         self.player._coins = save_game.coins
         self.player._lives = save_game.lives
@@ -643,6 +685,7 @@ class GameSession:
             boss_enraged=boss_enraged,
             combo_multiplier=self.combo_multiplier,
             events=tuple(self._frame_events),
+            player_name=self.player_label,
         )
         for obs in tuple(self._observers):
             obs.on_hud_updated(snapshot)

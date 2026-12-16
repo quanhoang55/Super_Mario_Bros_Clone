@@ -6,6 +6,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
 
+from source.core.auth import LeaderboardEntry, UserProfile
 from source.core.level import BalanceConfig, LevelData, LevelSummary, ModeConfig
 from source.core.save import SaveGame
 
@@ -42,6 +43,7 @@ class HudSnapshot:
     boss_enraged: bool = False
     combo_multiplier: int = 1
     events: tuple[str, ...] = field(default_factory=tuple)
+    player_name: str = "GUEST"
 
 
 class IInputProvider(ABC):
@@ -126,3 +128,29 @@ class ILevelLoader(ABC):
     @abstractmethod
     def load_modes(self) -> list[ModeConfig]:
         """Load game mode definitions."""
+
+
+class IAccountRepository(ABC):
+    """Port for player account authentication and total-score leaderboard persistence."""
+
+    @abstractmethod
+    def register(self, username: str, password: str) -> UserProfile:
+        """Create a new user account or raise AuthenticationError."""
+
+    @abstractmethod
+    def authenticate(self, username: str, password: str) -> UserProfile:
+        """Verify credentials and return UserProfile or raise AuthenticationError."""
+
+    @abstractmethod
+    def get_user(self, username: str) -> UserProfile | None:
+        """Fetch public UserProfile by username, or None if not found."""
+
+    @abstractmethod
+    def record_level_score(
+        self, username: str, level_id: str, score: int
+    ) -> tuple[UserProfile, bool]:
+        """Update user's best score for level_id if improved; returns (profile, is_new_best)."""
+
+    @abstractmethod
+    def get_leaderboard(self) -> list[LeaderboardEntry]:
+        """Return all registered users ranked by total score across all levels."""
