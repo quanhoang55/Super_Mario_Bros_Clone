@@ -12,6 +12,7 @@ from source.app.states.screens import PlayingState, TitleMenuState
 from source.app.views.sprites import SpriteLibrary
 from source.app.views.world_views import EnemyView, HudView, LevelView, PlayerView
 from source.core.rules.session import GameSession
+from source.infra.account_repository import JsonAccountRepository
 from source.infra.highscore_repository import HighScoreRepository
 from source.infra.json_save_storage import JsonSaveStorage
 from source.infra.level_loader import JsonLevelLoader
@@ -73,6 +74,7 @@ def create_app(start_playing: bool = False) -> GameApp:
         sfx_volume=settings.sfxVolume,
     )
     highscore_repo = HighScoreRepository()
+    account_repo = JsonAccountRepository()
 
     score_pool: GenericPool[ScorePopUp] = GenericPool(
         ScorePopUp, reset_fn=lambda p: p.reset(), warm_up_count=32
@@ -112,6 +114,7 @@ def create_app(start_playing: bool = False) -> GameApp:
         enemy_view=EnemyView(sprites),
         hud_view=hud_view,
         screen=screen,
+        account_repo=account_repo,
         levels_cache=level_loader.list_levels(),
         modes_cache=level_loader.load_modes(),
     )

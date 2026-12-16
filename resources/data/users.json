@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "users": {
+    "quan": {
+      "username": "quan",
+      "password_hash": "scrypt$5a3d07cfaa8002a8dafaa0df2a4dfdf1$686ef0d622f1e2818403fe3c39b4ec0c3f8e8b8bdf4c69854255bc5c4def74e8",
+      "level_scores": {
+        "level_1": 6860,
+        "level_2": 7270,
+        "level_3": 1600
+      },
+      "created_at": "2026-12-16T10:40:21+00:00",
+      "updated_at": "2026-12-16T10:43:00+00:00"
+    }
+  }
+}

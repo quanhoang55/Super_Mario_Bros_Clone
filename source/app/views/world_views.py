@@ -700,6 +700,17 @@ class HudView(IHudObserver):
         pygame.draw.rect(surface, form_col, (668, 5, 116, 24), 2, border_radius=3)
         _draw_shadowed_text(surface, self._small_font, form_label, form_col, (682, 9))
 
+        is_guest = snap.player_name.upper() == "GUEST"
+        badge_txt = (
+            "GUEST MODE (UNRANKED)" if is_guest else f"PLAYER: {snap.player_name}"
+        )
+        badge_col = (182, 194, 214) if is_guest else (112, 245, 165)
+        badge_surf = self._small_font.render(badge_txt, True, badge_col)
+        badge_bg = pygame.Surface((badge_surf.get_width() + 14, 20), pygame.SRCALPHA)
+        badge_bg.fill((10, 12, 22, 165))
+        surface.blit(badge_bg, (14, 38))
+        _draw_shadowed_text(surface, self._small_font, badge_txt, badge_col, (21, 40))
+
         self.boss_bar.render(surface, snap)
 
 

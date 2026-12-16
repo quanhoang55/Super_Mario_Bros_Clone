@@ -29,3 +29,7 @@ class AudioAssetError(MarioGameError):
 
 class DomainInvariantError(MarioGameError):
     """Raised when an illegal domain state transition or invariant violation occurs."""
+
+
+class AuthenticationError(MarioGameError):
+    """Raised when sign-up, sign-in, or account validation fails."""

@@ -4,21 +4,19 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
 
 import pygame
 
 from source.app.pygame_input import PygameInputProvider
 from source.app.views.sprites import SpriteLibrary
 from source.app.views.world_views import EnemyView, HudView, LevelView, PlayerView
+from source.core.auth import UserProfile
 from source.core.exceptions import SaveCorruptedError, SaveVersionMismatchError
 from source.core.level import LevelSummary, ModeConfig
+from source.core.ports import IAccountRepository
 from source.core.rules.session import GameSession
 from source.infra.highscore_repository import HighScoreRepository
 from source.infra.settings_repository import GameSettings, SettingsRepository
-
-if TYPE_CHECKING:
-    pass
 
 
 @dataclass(slots=True)
@@ -36,6 +34,7 @@ class AppContext:
     enemy_view: EnemyView
     hud_view: HudView
     screen: pygame.Surface
+    account_repo: IAccountRepository | None = None
     active_state: UIScreenState | None = None
     running: bool = True
     toast_message: str = ""
@@ -45,6 +44,77 @@ class AppContext:
     current_mode_id: str = "campaign"
     current_level_index: int = 0
     boss_rush_stage: int = 0
+    current_user: UserProfile | None = None
+
+    @property
+    def is_guest(self) -> bool:
+        return self.current_user is None
+
+    @property
+    def current_username(self) -> str:
+        return self.current_user.username if self.current_user is not None else "Guest"
+
+    @property
+    def current_total_score(self) -> int:
+        return self.current_user.total_score if self.current_user is not None else 0
+
+    def sign_up(self, username: str, password: str) -> UserProfile:
+        if self.account_repo is None:
+            raise RuntimeError("Account repository is not configured")
+        profile = self.account_repo.register(username, password)
+        self.current_user = profile
+        self.session.player_label = profile.username
+        self.show_toast(f"Account created & signed in as {profile.username}")
+        return profile
+
+    def sign_in(self, username: str, password: str) -> UserProfile:
+        if self.account_repo is None:
+            raise RuntimeError("Account repository is not configured")
+        profile = self.account_repo.authenticate(username, password)
+        self.current_user = profile
+        self.session.player_label = profile.username
+        self.show_toast(f"Signed in as {profile.username}")
+        return profile
+
+    def sign_out(self) -> None:
+        self.current_user = None
+        self.session.player_label = "GUEST"
+        self.show_toast("Signed out — Playing in Guest Mode")
+
+    def record_current_run_to_leaderboard(
+        self,
+        mode_id: str,
+        level_id: str,
+        level_score: int,
+        clear_time: float,
+        enemies_defeated: int,
+        medal: str = "NONE",
+        persist_mode_board: bool = True,
+    ) -> tuple[bool, bool, int]:
+        """Auto-save score to user leaderboard when signed in; no-op in Guest Mode.
+
+        Returns (saved_to_leaderboard, is_new_level_best, updated_total_score).
+        """
+        if self.current_user is None or self.account_repo is None:
+            return (False, False, 0)
+
+        updated, is_new_best = self.account_repo.record_level_score(
+            self.current_user.username,
+            level_id,
+            max(0, int(level_score)),
+        )
+        self.current_user = updated
+        if persist_mode_board:
+            self.highscore_repo.record_score(
+                mode_id=mode_id,
+                level_id=level_id,
+                score=max(0, int(level_score)),
+                clear_time=clear_time,
+                enemies_defeated=enemies_defeated,
+                medal=medal,
+                player_name=updated.username,
+            )
+        return (True, is_new_best, updated.total_score)
 
     def show_toast(self, message: str, duration: float = 3.0) -> None:
         self.toast_message = message
@@ -85,6 +155,9 @@ class AppContext:
         try:
             self.hud_view.reset_pools()
             self.session.load_from_slot(slot)
+            self.session.player_label = (
+                self.current_username if not self.is_guest else "GUEST"
+            )
             self.hud_view.attach(self.session)
             self.show_toast(f"Loaded slot {slot}")
             return True
