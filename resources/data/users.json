@@ -11,6 +11,18 @@
       },
       "created_at": "2026-12-16T10:40:21+00:00",
       "updated_at": "2026-12-16T10:43:00+00:00"
+    },
+    "sinh": {
+      "username": "sinh",
+      "password_hash": "scrypt$a6aae8a101e5be835c6d2ddfa0ef33d6$b992e4c83a892dc666caff9b68ddbaeaff8b628a23b18934c7b9e6da01441261",
+      "level_scores": {
+        "level_1": 7150,
+        "level_5_boss": 9810,
+        "level_8_final_boss": 13380,
+        "level_3": 4410
+      },
+      "created_at": "2026-12-16T13:41:44+00:00",
+      "updated_at": "2026-12-16T17:45:29+00:00"
     }
   }
 }
