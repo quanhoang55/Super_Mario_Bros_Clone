@@ -1,6 +1,6 @@
 {
   "level_id": "level_1",
-  "name": "World 1-1: Overworld",
+  "name": "Level 1: Overworld",
   "theme": "overworld",
   "bgm": "overworld",
   "tile_size": 32,
@@ -46,10 +46,14 @@
     { "type": "coin", "tx": 56, "ty": 4 },
     { "type": "coin", "tx": 57, "ty": 4 }
   ],
-  "checkpoints": [
-    { "tx": 42, "ty": 11 }
-  ],
+  "checkpoints": [{ "tx": 42, "ty": 11 }],
   "warp_zones": [
-    { "entry_tx": 25, "entry_ty": 11, "dest_tx": 54, "dest_ty": 4, "requires_down": true }
+    {
+      "entry_tx": 25,
+      "entry_ty": 11,
+      "dest_tx": 54,
+      "dest_ty": 4,
+      "requires_down": true
+    }
   ]
 }

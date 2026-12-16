@@ -1,6 +1,6 @@
 {
   "level_id": "level_7",
-  "name": "World 1-7: Sky Bridge & Aerial Armada",
+  "name": "Level 7: Sky Bridge & Aerial Armada",
   "theme": "athletic",
   "bgm": "overworld",
   "tile_size": 32,
@@ -51,9 +51,16 @@
     { "type": "coin", "tx": 71, "ty": 9 }
   ],
   "moving_platforms": [
-    { "tx": 28, "ty": 11, "width": 64, "height": 16, "dx": 1, "dy": 0, "range_px": 64, "speed": 60 }
+    {
+      "tx": 28,
+      "ty": 11,
+      "width": 64,
+      "height": 16,
+      "dx": 1,
+      "dy": 0,
+      "range_px": 64,
+      "speed": 60
+    }
   ],
-  "checkpoints": [
-    { "tx": 36, "ty": 11 }
-  ]
+  "checkpoints": [{ "tx": 36, "ty": 11 }]
 }
