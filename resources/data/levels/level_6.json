@@ -1,6 +1,6 @@
 {
   "level_id": "level_6",
-  "name": "World 1-6: Underground Pipe Gauntlet",
+  "name": "Level 6: Underground Pipe Gauntlet",
   "theme": "underground",
   "bgm": "underground",
   "tile_size": 32,
@@ -36,14 +36,26 @@
   "enemies": [
     { "type": "piranha", "tx": 9, "ty": 11, "facing": -1, "timer_offset": 0.0 },
     { "type": "piranha", "tx": 15, "ty": 9, "facing": -1, "timer_offset": 1.6 },
-    { "type": "piranha", "tx": 21, "ty": 11, "facing": -1, "timer_offset": 0.8 },
+    {
+      "type": "piranha",
+      "tx": 21,
+      "ty": 11,
+      "facing": -1,
+      "timer_offset": 0.8
+    },
     { "type": "piranha", "tx": 28, "ty": 9, "facing": -1, "timer_offset": 2.4 },
     { "type": "koopa", "tx": 38, "ty": 11, "facing": -1 },
     { "type": "goomba", "tx": 41, "ty": 12, "facing": -1 },
     { "type": "koopa", "tx": 44, "ty": 11, "facing": -1 },
     { "type": "goomba", "tx": 47, "ty": 12, "facing": -1 },
     { "type": "koopa", "tx": 50, "ty": 11, "facing": -1 },
-    { "type": "piranha", "tx": 64, "ty": 11, "facing": -1, "timer_offset": 0.5 },
+    {
+      "type": "piranha",
+      "tx": 64,
+      "ty": 11,
+      "facing": -1,
+      "timer_offset": 0.5
+    },
     { "type": "koopa", "tx": 68, "ty": 11, "facing": -1 },
     { "type": "goomba", "tx": 70, "ty": 12, "facing": -1 },
     { "type": "koopa", "tx": 73, "ty": 6, "facing": -1 },
@@ -60,7 +72,5 @@
     { "type": "coin", "tx": 68, "ty": 6 },
     { "type": "coin", "tx": 69, "ty": 6 }
   ],
-  "checkpoints": [
-    { "tx": 57, "ty": 11 }
-  ]
+  "checkpoints": [{ "tx": 57, "ty": 11 }]
 }
