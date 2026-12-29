@@ -8,6 +8,7 @@ from typing import Any
 
 from source.core.exceptions import InvalidLevelDataError
 from source.core.level import (
+    VALID_TILE_THEMES,
     BalanceConfig,
     Checkpoint,
     EnemySpawn,
@@ -42,9 +43,7 @@ class JsonLevelLoader(ILevelLoader):
             text = path.read_text(encoding="utf-8")
             return json.loads(text)
         except (OSError, json.JSONDecodeError) as exc:
-            raise InvalidLevelDataError(
-                f"Failed to parse JSON at {path}: {exc}"
-            ) from exc
+            raise InvalidLevelDataError(f"Failed to parse JSON at {path}: {exc}") from exc
 
     def load_balance(self) -> BalanceConfig:
         raw = self._read_json(self.data_dir / "balance.json")
@@ -111,9 +110,7 @@ class JsonLevelLoader(ILevelLoader):
             for key in ("mode_id", "name", "description", "level_ids"):
                 if key not in entry:
                     raise InvalidLevelDataError(f"Missing mode key: '{key}'")
-            thresholds = {
-                str(k): float(v) for k, v in entry.get("medal_thresholds", {}).items()
-            }
+            thresholds = {str(k): float(v) for k, v in entry.get("medal_thresholds", {}).items()}
             override = entry.get("time_limit_override")
             result.append(
                 ModeConfig(
@@ -121,9 +118,7 @@ class JsonLevelLoader(ILevelLoader):
                     name=str(entry["name"]),
                     description=str(entry["description"]),
                     level_ids=[str(lid) for lid in entry["level_ids"]],
-                    time_limit_override=float(override)
-                    if override is not None
-                    else None,
+                    time_limit_override=float(override) if override is not None else None,
                     medal_thresholds=thresholds,
                     boss_rush_stages=int(entry.get("boss_rush_stages", 4)),
                 )
@@ -157,10 +152,7 @@ class JsonLevelLoader(ILevelLoader):
             if self.levels_dir.exists():
                 for candidate in sorted(self.levels_dir.glob("*.json")):
                     raw_cand = self._read_json(candidate)
-                    if (
-                        isinstance(raw_cand, dict)
-                        and raw_cand.get("level_id") == level_id
-                    ):
+                    if isinstance(raw_cand, dict) and raw_cand.get("level_id") == level_id:
                         matched = candidate
                         break
             if matched is None:
@@ -174,25 +166,14 @@ class JsonLevelLoader(ILevelLoader):
         if not isinstance(raw, dict):
             raise InvalidLevelDataError("Level root must be a JSON object")
 
-        required = (
-            "level_id",
-            "name",
-            "theme",
-            "bgm",
-            "tile_size",
-            "time_limit",
-            "spawn",
-            "tiles",
-        )
+        required = ("level_id", "name", "theme", "bgm", "tile_size", "time_limit", "spawn", "tiles")
         for key in required:
             if key not in raw:
                 raise InvalidLevelDataError(f"Missing required level key: '{key}'")
 
         tiles_raw = raw["tiles"]
         if not isinstance(tiles_raw, list) or not tiles_raw:
-            raise InvalidLevelDataError(
-                "Level 'tiles' must be a non-empty list of strings"
-            )
+            raise InvalidLevelDataError("Level 'tiles' must be a non-empty list of strings")
 
         expected_width = len(tiles_raw[0]) if isinstance(tiles_raw[0], str) else 0
         if expected_width <= 0:
@@ -212,9 +193,7 @@ class JsonLevelLoader(ILevelLoader):
             parsed_row: list[TileType] = []
             for tx, ch in enumerate(row):
                 if ch not in valid_chars:
-                    raise InvalidLevelDataError(
-                        f"Unknown tile symbol '{ch}' at ({tx}, {ty})"
-                    )
+                    raise InvalidLevelDataError(f"Unknown tile symbol '{ch}' at ({tx}, {ty})")
                 t_type = valid_chars[ch]
                 if t_type == TileType.FLAGPOLE and flagpole_x is None:
                     flagpole_x = float(tx * tile_size)
@@ -233,19 +212,55 @@ class JsonLevelLoader(ILevelLoader):
             raise InvalidLevelDataError("time_limit must be positive")
 
         spawn_raw = raw["spawn"]
-        if (
-            not isinstance(spawn_raw, dict)
-            or "x" not in spawn_raw
-            or "y" not in spawn_raw
-        ):
+        if not isinstance(spawn_raw, dict) or "x" not in spawn_raw or "y" not in spawn_raw:
             raise InvalidLevelDataError("Level 'spawn' must have 'x' and 'y'")
 
         block_contents: dict[tuple[int, int], str] = {}
         for item in raw.get("block_contents", []):
             block_contents[(int(item["tx"]), int(item["ty"]))] = str(item["content"])
 
+        height = len(grid)
+        tile_themes: dict[tuple[int, int], str] = {}
+        for zone in raw.get("theme_zones", []):
+            if not isinstance(zone, dict) or "theme" not in zone:
+                raise InvalidLevelDataError("Each theme_zone must be an object with 'theme'")
+            z_theme = str(zone["theme"])
+            if z_theme not in VALID_TILE_THEMES:
+                raise InvalidLevelDataError(f"Unknown tile theme '{z_theme}'")
+            min_tx = max(0, int(zone.get("min_tx", 0)))
+            max_tx = min(expected_width - 1, int(zone.get("max_tx", expected_width - 1)))
+            min_ty = max(0, int(zone.get("min_ty", 0)))
+            max_ty = min(height - 1, int(zone.get("max_ty", height - 1)))
+            for zty in range(min_ty, max_ty + 1):
+                for ztx in range(min_tx, max_tx + 1):
+                    tile_themes[(ztx, zty)] = z_theme
+
+        for entry in raw.get("tile_themes", []):
+            if not isinstance(entry, dict) or "theme" not in entry:
+                raise InvalidLevelDataError("Each tile_themes entry must be an object with 'theme'")
+            t_theme = str(entry["theme"])
+            if t_theme not in VALID_TILE_THEMES:
+                raise InvalidLevelDataError(f"Unknown tile theme '{t_theme}'")
+            if "tx1" in entry or "tx2" in entry or "ty1" in entry or "ty2" in entry:
+                x1 = max(0, int(entry.get("tx1", 0)))
+                x2 = min(expected_width - 1, int(entry.get("tx2", x1)))
+                y1 = max(0, int(entry.get("ty1", 0)))
+                y2 = min(height - 1, int(entry.get("ty2", y1)))
+                for oty in range(y1, y2 + 1):
+                    for otx in range(x1, x2 + 1):
+                        tile_themes[(otx, oty)] = t_theme
+            elif "tx" in entry and "ty" in entry:
+                tile_themes[(int(entry["tx"]), int(entry["ty"]))] = t_theme
+            else:
+                raise InvalidLevelDataError(
+                    "tile_themes entry must specify ('tx', 'ty') or ('tx1', 'tx2', 'ty1', 'ty2')"
+                )
+
         tile_map = TileMap(
-            grid=grid, tile_size=tile_size, block_contents=block_contents
+            grid=grid,
+            tile_size=tile_size,
+            block_contents=block_contents,
+            tile_themes=tile_themes,
         )
 
         enemy_spawns = [
@@ -272,12 +287,8 @@ class JsonLevelLoader(ILevelLoader):
 
         fire_sticks = [
             FireStickSpawn(
-                pivot_x=(float(fs["tx"]) + 0.5) * tile_size
-                if "tx" in fs
-                else float(fs["pivot_x"]),
-                pivot_y=(float(fs["ty"]) + 0.5) * tile_size
-                if "ty" in fs
-                else float(fs["pivot_y"]),
+                pivot_x=(float(fs["tx"]) + 0.5) * tile_size if "tx" in fs else float(fs["pivot_x"]),
+                pivot_y=(float(fs["ty"]) + 0.5) * tile_size if "ty" in fs else float(fs["pivot_y"]),
                 num_balls=int(fs.get("num_balls", 6)),
                 spacing=float(fs.get("spacing", 14.0)),
                 angular_speed=float(fs.get("angular_speed", 1.8)),
@@ -310,21 +321,13 @@ class JsonLevelLoader(ILevelLoader):
         warp_zones = [
             WarpZone(
                 entry_x=(
-                    float(w["entry_tx"]) * tile_size
-                    if "entry_tx" in w
-                    else float(w["entry_x"])
+                    float(w["entry_tx"]) * tile_size if "entry_tx" in w else float(w["entry_x"])
                 ),
                 entry_y=(
-                    float(w["entry_ty"]) * tile_size
-                    if "entry_ty" in w
-                    else float(w["entry_y"])
+                    float(w["entry_ty"]) * tile_size if "entry_ty" in w else float(w["entry_y"])
                 ),
-                dest_x=float(w["dest_tx"]) * tile_size
-                if "dest_tx" in w
-                else float(w["dest_x"]),
-                dest_y=float(w["dest_ty"]) * tile_size
-                if "dest_ty" in w
-                else float(w["dest_y"]),
+                dest_x=float(w["dest_tx"]) * tile_size if "dest_tx" in w else float(w["dest_x"]),
+                dest_y=float(w["dest_ty"]) * tile_size if "dest_ty" in w else float(w["dest_y"]),
                 requires_down=bool(w.get("requires_down", True)),
             )
             for w in raw.get("warp_zones", [])

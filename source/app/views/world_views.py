@@ -9,7 +9,7 @@ from typing import Any
 import pygame
 
 from source.app.pool import BrickPiece, FireBallEffect, GenericPool, ScorePopUp
-from source.app.views.sprites import SpriteLibrary
+from source.app.views.sprites import SpriteLibrary, build_procedural_vietnam_flag
 from source.core.entities.base import Direction, EnemyState
 from source.core.entities.enemy import EnemyEntity
 from source.core.entities.player import PlayerEntity
@@ -36,6 +36,33 @@ def _draw_shadowed_text(
     surface.blit(fg, pos)
 
 
+class FlagpoleView:
+    """Presentation helper that binds the Vietnam flag sprite (with fallback) to any flagpole."""
+
+    def __init__(self, sprites: SpriteLibrary | None = None) -> None:
+        self.sprites = sprites
+
+    def get_flag_surface(self, tile_size: int) -> pygame.Surface:
+        flag_w = max(1, int(round(tile_size * 1.0625)))
+        flag_h = max(1, int(round(tile_size * 0.6875)))
+        if self.sprites is not None:
+            return self.sprites.get_vietnam_flag(flag_w, flag_h)
+        return build_procedural_vietnam_flag(flag_w, flag_h)
+
+    def render_flag(
+        self,
+        surface: pygame.Surface,
+        sx: int,
+        sy: int,
+        tile_size: int,
+    ) -> None:
+        pennant = self.get_flag_surface(tile_size)
+        # Attach right edge of flag neatly against the flagpole shaft
+        fx = sx + tile_size // 2 - pennant.get_width() - 2
+        fy = sy + max(8, tile_size // 2 - 2)
+        surface.blit(pennant, (fx, fy))
+
+
 class LevelView:
     """Renders parallax scenery, themed tiles, platforms, checkpoints, flagpole, axe, and lava."""
 
@@ -48,6 +75,7 @@ class LevelView:
 
     def __init__(self, sprites: SpriteLibrary | None = None) -> None:
         self.sprites = sprites
+        self.flagpole_view = FlagpoleView(sprites)
 
     def _render_backdrop(
         self,
@@ -109,14 +137,20 @@ class LevelView:
                             if -160 < dx < view_w + 160:
                                 surface.blit(bush, (dx, dy))
 
-                # End-of-stage castle next to flagpole
+                # End-of-stage castle next to flagpole (only when ground exists beneath it)
                 if level.flagpole_x is not None:
-                    castle = self.sprites.get_scenery("castle", scale=2)
-                    if castle is not None:
-                        cx = int(level.flagpole_x + 3 * ts - cam_x)
-                        cy = int(ground_y - castle.get_height() - cam_y)
-                        if -220 < cx < view_w + 220:
-                            surface.blit(castle, (cx, cy))
+                    fp_tx = int(level.flagpole_x // ts)
+                    has_ground = (
+                        fp_tx + 3 < level.tile_map.width
+                        and level.tile_map.get_tile(fp_tx + 3, 13) == TileType.GROUND
+                    )
+                    if has_ground:
+                        castle = self.sprites.get_scenery("castle", scale=2)
+                        if castle is not None:
+                            cx = int(level.flagpole_x + 3 * ts - cam_x)
+                            cy = int(ground_y - castle.get_height() - cam_y)
+                            if -220 < cx < view_w + 220:
+                                surface.blit(castle, (cx, cy))
         elif level.theme == "underground":
             for idx in range(14):
                 px = int(idx * 240 - (cam_x * 0.35) % 240)
@@ -131,9 +165,7 @@ class LevelView:
                 glow_r = 10 + int(2 * math.sin(t * 7.0 + idx))
                 torch_y = 140 + (idx % 2) * 28
                 glow = pygame.Surface((glow_r * 2 + 4, glow_r * 2 + 4), pygame.SRCALPHA)
-                pygame.draw.circle(
-                    glow, (255, 110, 30, 50), (glow_r + 2, glow_r + 2), glow_r
-                )
+                pygame.draw.circle(glow, (255, 110, 30, 50), (glow_r + 2, glow_r + 2), glow_r)
                 surface.blit(glow, (px + 17 - glow_r - 2, torch_y - glow_r - 2))
                 pygame.draw.rect(surface, (110, 75, 45), (px + 14, torch_y, 6, 14))
                 pygame.draw.circle(surface, (255, 175, 45), (px + 17, torch_y - 2), 4)
@@ -178,12 +210,8 @@ class LevelView:
             pygame.draw.rect(surface, (230, 200, 40), (sx + 6, sy + 4, ts - 12, ts - 8))
             pygame.draw.rect(surface, (240, 70, 50), (sx + 4, sy + 2, 12, 14))
 
-    def render(
-        self, surface: pygame.Surface, level: LevelData, cam_x: float, cam_y: float
-    ) -> None:
-        sky_col, ground_col, accent_col = self.THEMES.get(
-            level.theme, self.THEMES["overworld"]
-        )
+    def render(self, surface: pygame.Surface, level: LevelData, cam_x: float, cam_y: float) -> None:
+        sky_col, ground_col, accent_col = self.THEMES.get(level.theme, self.THEMES["overworld"])
         surface.fill(sky_col)
         self._render_backdrop(surface, level, cam_x, cam_y)
 
@@ -217,20 +245,18 @@ class LevelView:
                     continue
                 sx = int(tx * ts - cam_x)
                 sy = int(ty * ts - cam_y)
+                tile_theme = tile_map.get_tile_theme(tx, ty, level.theme)
+                _, t_ground_col, t_accent_col = self.THEMES.get(
+                    tile_theme, (sky_col, ground_col, accent_col)
+                )
 
                 if tile == TileType.LAVA:
                     pygame.draw.rect(surface, (226, 46, 14), (sx, sy, ts, ts))
                     if tile_map.get_tile(tx, ty - 1) != TileType.LAVA:
                         for px in range(0, ts, 4):
-                            crest = int(
-                                3 * math.sin((px + wave_shift) * (2 * math.pi / ts))
-                            )
-                            pygame.draw.rect(
-                                surface, (255, 165, 38), (sx + px, sy, 4, 5 + crest)
-                            )
-                            pygame.draw.rect(
-                                surface, (255, 240, 150), (sx + px, sy, 4, 2)
-                            )
+                            crest = int(3 * math.sin((px + wave_shift) * (2 * math.pi / ts)))
+                            pygame.draw.rect(surface, (255, 165, 38), (sx + px, sy, 4, 5 + crest))
+                            pygame.draw.rect(surface, (255, 240, 150), (sx + px, sy, 4, 2))
                     continue
 
                 if tile == TileType.BRIDGE:
@@ -238,39 +264,27 @@ class LevelView:
                     pygame.draw.rect(surface, (196, 86, 36), (sx, sy + 6, ts, 10))
                     pygame.draw.rect(surface, (242, 242, 248), (sx, sy, ts, 5))
                     for seg_x in range(0, ts, 8):
-                        pygame.draw.rect(
-                            surface, (110, 42, 16), (sx + seg_x, sy + 6, 2, 10)
-                        )
-                        pygame.draw.rect(
-                            surface, (165, 165, 180), (sx + seg_x + 2, sy + 2, 4, 3)
-                        )
+                        pygame.draw.rect(surface, (110, 42, 16), (sx + seg_x, sy + 6, 2, 10))
+                        pygame.draw.rect(surface, (165, 165, 180), (sx + seg_x + 2, sy + 2, 4, 3))
                     continue
 
                 if tile == TileType.FLAGPOLE:
-                    is_top = (
-                        ty == 0 or tile_map.get_tile(tx, ty - 1) != TileType.FLAGPOLE
-                    )
+                    is_top = ty == 0 or tile_map.get_tile(tx, ty - 1) != TileType.FLAGPOLE
                     spr = None
                     if self.sprites is not None:
                         fkey = "FLAGPOLE_TOP" if is_top else "FLAGPOLE_SHAFT"
-                        spr = self.sprites.get_tile_surface(fkey, level.theme, 0, ts)
+                        spr = self.sprites.get_tile_surface(fkey, tile_theme, 0, ts)
                     if spr is not None:
                         surface.blit(spr, (sx, sy))
                     else:
                         self._draw_fallback_tile(
-                            surface, tile, sx, sy, ts, ground_col, accent_col
+                            surface, tile, sx, sy, ts, t_ground_col, t_accent_col
                         )
                         if is_top:
-                            pygame.draw.circle(
-                                surface, (60, 215, 70), (sx + ts // 2, sy + 6), 7
-                            )
+                            pygame.draw.circle(surface, (60, 215, 70), (sx + ts // 2, sy + 6), 7)
 
-                    if is_top and self.sprites is not None:
-                        pennant = self.sprites.get_tile_surface(
-                            "FLAG_PENNANT", level.theme, 0, ts
-                        )
-                        if pennant is not None:
-                            surface.blit(pennant, (sx - ts + 10, sy + ts // 2))
+                    if is_top:
+                        self.flagpole_view.render_flag(surface, sx, sy, ts)
                     continue
 
                 if tile == TileType.AXE:
@@ -285,16 +299,12 @@ class LevelView:
 
                 if self.sprites is not None and tile in tile_key_map:
                     frame = q_frame if tile == TileType.QUESTION else axe_frame
-                    spr = self.sprites.get_tile_surface(
-                        tile_key_map[tile], level.theme, frame, ts
-                    )
+                    spr = self.sprites.get_tile_surface(tile_key_map[tile], tile_theme, frame, ts)
                     if spr is not None:
                         surface.blit(spr, (sx, sy))
                         continue
 
-                self._draw_fallback_tile(
-                    surface, tile, sx, sy, ts, ground_col, accent_col
-                )
+                self._draw_fallback_tile(surface, tile, sx, sy, ts, t_ground_col, t_accent_col)
 
         for plat in level.moving_platforms:
             px = int(plat.x - cam_x)
@@ -351,9 +361,9 @@ class PlayerView:
         elif player.shoot_cooldown > 0.14:
             action = "shoot"
         elif abs(player.velocity.x) > 18.0:
-            skidding = (
-                player.velocity.x > 35.0 and player.facing == Direction.LEFT
-            ) or (player.velocity.x < -35.0 and player.facing == Direction.RIGHT)
+            skidding = (player.velocity.x > 35.0 and player.facing == Direction.LEFT) or (
+                player.velocity.x < -35.0 and player.facing == Direction.RIGHT
+            )
             if skidding:
                 action = "skid"
             else:
@@ -413,13 +423,7 @@ class EnemyView:
         elif enemy.is_shell():
             draw_w = max(w, 30)
             draw_h = max(h, 28)
-        elif enemy.enemy_type in (
-            "koopa",
-            "fly_koopa",
-            "fire_koopa",
-            "piranha",
-            "hammer_bro",
-        ):
+        elif enemy.enemy_type in ("koopa", "fly_koopa", "fire_koopa", "piranha", "hammer_bro"):
             draw_w = max(w, 32)
             draw_h = max(h, 42)
         elif enemy.enemy_type == "goomba":
@@ -464,11 +468,7 @@ class EnemyView:
             pygame.draw.rect(ice_overlay, (235, 252, 255, 230), (0, 0, bw, bh), 2)
             pygame.draw.line(ice_overlay, (255, 255, 255, 200), (4, 6), (12, 2), 2)
             pygame.draw.line(
-                ice_overlay,
-                (255, 255, 255, 180),
-                (bw - 12, bh - 4),
-                (bw - 4, bh - 12),
-                2,
+                ice_overlay, (255, 255, 255, 180), (bw - 12, bh - 4), (bw - 4, bh - 12), 2
             )
             surface.blit(ice_overlay, (bx, by))
 
@@ -487,11 +487,7 @@ class BossHpBar:
         plate.fill((12, 10, 18, 210))
         surface.blit(plate, (x - 10, y - 20))
         pygame.draw.rect(
-            surface,
-            (180, 145, 80),
-            (x - 10, y - 20, bar_w + 20, 38),
-            1,
-            border_radius=4,
+            surface, (180, 145, 80), (x - 10, y - 20, bar_w + 20, 38), 1, border_radius=4
         )
 
         font = pygame.font.SysFont("monospace", 13, bold=True)
@@ -503,15 +499,9 @@ class BossHpBar:
             surface, (20, 16, 24), (x - 2, y - 2, bar_w + 4, bar_h + 4), border_radius=3
         )
         pygame.draw.rect(
-            surface,
-            (215, 195, 140),
-            (x - 1, y - 1, bar_w + 2, bar_h + 2),
-            1,
-            border_radius=3,
+            surface, (215, 195, 140), (x - 1, y - 1, bar_w + 2, bar_h + 2), 1, border_radius=3
         )
-        ratio = max(
-            0.0, min(1.0, snapshot.boss_hp / float(max(1, snapshot.boss_max_hp)))
-        )
+        ratio = max(0.0, min(1.0, snapshot.boss_hp / float(max(1, snapshot.boss_max_hp))))
         fill_col = (240, 44, 44) if snapshot.boss_enraged else (238, 138, 32)
         hi_col = (255, 130, 110) if snapshot.boss_enraged else (255, 200, 90)
         fill_w = int(bar_w * ratio)
@@ -582,9 +572,7 @@ class HudView(IHudObserver):
             spark = self.spark_pool.acquire()
             spark.x = float(payload.get("x", 0.0))
             spark.y = float(payload.get("y", 0.0))
-            spark.color = (
-                (120, 225, 255) if event_type == "enemy_frozen" else (255, 110, 40)
-            )
+            spark.color = (120, 225, 255) if event_type == "enemy_frozen" else (255, 110, 40)
             spark.lifetime = 0.35
 
     def update_particles(self, dt: float) -> None:
@@ -646,9 +634,7 @@ class HudView(IHudObserver):
         bar = pygame.Surface((surface.get_width(), 34), pygame.SRCALPHA)
         bar.fill((10, 12, 22, 185))
         surface.blit(bar, (0, 0))
-        pygame.draw.line(
-            surface, (255, 255, 255, 35), (0, 34), (surface.get_width(), 34), 1
-        )
+        pygame.draw.line(surface, (255, 255, 255, 35), (0, 34), (surface.get_width(), 34), 1)
 
         t = _anim_time()
         _draw_shadowed_text(
@@ -660,39 +646,25 @@ class HudView(IHudObserver):
             coin_spr = self.sprites.get_item_frame("hud_coin", int(t * 7.0) % 4, 18, 18)
             surface.blit(coin_spr, (coin_x, 8))
             _draw_shadowed_text(
-                surface,
-                self._font,
-                f"x{snap.coins:02d}",
-                (255, 228, 92),
-                (coin_x + 22, 7),
+                surface, self._font, f"x{snap.coins:02d}", (255, 228, 92), (coin_x + 22, 7)
             )
         else:
             _draw_shadowed_text(
-                surface,
-                self._font,
-                f"COINS x{snap.coins:02d}",
-                (255, 228, 92),
-                (coin_x, 7),
+                surface, self._font, f"COINS x{snap.coins:02d}", (255, 228, 92), (coin_x, 7)
             )
 
         stage_num = (
-            snap.level_id.replace("level_", "")
-            .replace("_final_boss", "")
-            .replace("_boss", "")
+            snap.level_id.replace("level_", "").replace("_final_boss", "").replace("_boss", "")
         )
         world_short = f"1-{stage_num}" if stage_num.isdigit() else snap.level_id.upper()
-        _draw_shadowed_text(
-            surface, self._font, f"W {world_short}", (185, 225, 255), (296, 7)
-        )
+        _draw_shadowed_text(surface, self._font, f"W {world_short}", (185, 225, 255), (296, 7))
         _draw_shadowed_text(
             surface, self._font, f"LIVES {snap.lives:02d}", (248, 248, 252), (400, 7)
         )
 
         time_val = int(math.ceil(snap.time_left))
         time_col = (255, 95, 80) if time_val <= 60 else (248, 248, 252)
-        _draw_shadowed_text(
-            surface, self._font, f"TIME {time_val:03d}", time_col, (526, 7)
-        )
+        _draw_shadowed_text(surface, self._font, f"TIME {time_val:03d}", time_col, (526, 7))
 
         form_col = self._FORM_COLORS.get(snap.player_form, (240, 240, 240))
         form_label = snap.player_form
@@ -701,9 +673,7 @@ class HudView(IHudObserver):
         _draw_shadowed_text(surface, self._small_font, form_label, form_col, (682, 9))
 
         is_guest = snap.player_name.upper() == "GUEST"
-        badge_txt = (
-            "GUEST MODE (UNRANKED)" if is_guest else f"PLAYER: {snap.player_name}"
-        )
+        badge_txt = "GUEST MODE (UNRANKED)" if is_guest else f"PLAYER: {snap.player_name}"
         badge_col = (182, 194, 214) if is_guest else (112, 245, 165)
         badge_surf = self._small_font.render(badge_txt, True, badge_col)
         badge_bg = pygame.Surface((badge_surf.get_width() + 14, 20), pygame.SRCALPHA)
@@ -739,26 +709,18 @@ def render_world(
 
     for item in session.items:
         if item.active:
-            bob = (
-                int(2 * math.sin(t * 6.0 + item.entity_id))
-                if item.item_type == "coin"
-                else 0
-            )
+            bob = int(2 * math.sin(t * 6.0 + item.entity_id)) if item.item_type == "coin" else 0
             spr = sprites.get_item_frame(
                 item.item_type, item_frame, int(item.width), int(item.height)
             )
-            surface.blit(
-                spr, (int(item.position.x - cam_x), int(item.position.y - cam_y) + bob)
-            )
+            surface.blit(spr, (int(item.position.x - cam_x), int(item.position.y - cam_y) + bob))
 
     for stick in session.fire_sticks:
         px_pivot = int(stick.pivot_x - cam_x)
         py_pivot = int(stick.pivot_y - cam_y)
         pygame.draw.rect(surface, (70, 70, 82), (px_pivot - 7, py_pivot - 7, 14, 14))
         for idx, ball in enumerate(stick.get_ball_aabbs()):
-            fb_spr = sprites.get_projectile_frame(
-                "fireball", (proj_frame + idx) % 4, 14, 14
-            )
+            fb_spr = sprites.get_projectile_frame("fireball", (proj_frame + idx) % 4, 14, 14)
             surface.blit(
                 fb_spr,
                 (int(ball.center_x - cam_x) - 7, int(ball.center_y - cam_y) - 7),
@@ -777,28 +739,17 @@ def render_world(
         if proj.is_ice_block:
             pygame.draw.rect(surface, (115, 224, 255), (px, py, pw, ph))
             pygame.draw.rect(surface, (238, 252, 255), (px, py, pw, ph), 2)
-            pygame.draw.line(
-                surface, (255, 255, 255), (px + 4, py + 4), (px + pw - 6, py + 4), 2
-            )
+            pygame.draw.line(surface, (255, 255, 255), (px + 4, py + 4), (px + pw - 6, py + 4), 2)
         elif proj.is_shell:
             spr = sprites.get_enemy_frame(
-                "koopa",
-                "SHELL_SLIDING",
-                proj_frame,
-                session.level.theme,
-                max(pw, 30),
-                max(ph, 26),
+                "koopa", "SHELL_SLIDING", proj_frame, session.level.theme, max(pw, 30), max(ph, 26)
             )
             surface.blit(spr, (px, py))
         elif proj.is_player_owned:
             kind = "fireball" if "Fire" in proj.__class__.__name__ else "iceball"
             spr = sprites.get_projectile_frame(kind, proj_frame, 16, 16)
             surface.blit(
-                spr,
-                (
-                    int(proj.aabb.center_x - 8 - cam_x),
-                    int(proj.aabb.center_y - 8 - cam_y),
-                ),
+                spr, (int(proj.aabb.center_x - 8 - cam_x), int(proj.aabb.center_y - 8 - cam_y))
             )
         elif "Hammer" in proj.__class__.__name__:
             spr = sprites.get_projectile_frame("hammer", proj_frame, 20, 18)
@@ -806,10 +757,7 @@ def render_world(
                 spr = pygame.transform.flip(spr, True, False)
             surface.blit(
                 spr,
-                (
-                    int(proj.aabb.center_x - 10 - cam_x),
-                    int(proj.aabb.center_y - 9 - cam_y),
-                ),
+                (int(proj.aabb.center_x - 10 - cam_x), int(proj.aabb.center_y - 9 - cam_y)),
             )
         else:
             spr = sprites.get_projectile_frame("enemy_fireball", proj_frame, 34, 14)
@@ -817,10 +765,7 @@ def render_world(
                 spr = pygame.transform.flip(spr, True, False)
             surface.blit(
                 spr,
-                (
-                    int(proj.aabb.center_x - 17 - cam_x),
-                    int(proj.aabb.center_y - 7 - cam_y),
-                ),
+                (int(proj.aabb.center_x - 17 - cam_x), int(proj.aabb.center_y - 7 - cam_y)),
             )
 
     player_view.render(surface, session.player, cam_x, cam_y)

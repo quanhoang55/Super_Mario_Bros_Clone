@@ -154,3 +154,4 @@ class IAccountRepository(ABC):
     @abstractmethod
     def get_leaderboard(self) -> list[LeaderboardEntry]:
         """Return all registered users ranked by total score across all levels."""
+

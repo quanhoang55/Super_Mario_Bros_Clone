@@ -7,6 +7,8 @@ from enum import StrEnum
 
 from source.core.math2d import AABB
 
+VALID_TILE_THEMES: tuple[str, ...] = ("overworld", "underground", "athletic", "castle")
+
 
 class TileType(StrEnum):
     """Tile identifiers used in the level grid."""
@@ -199,14 +201,25 @@ class TileMap:
         grid: list[list[TileType]],
         tile_size: int = 32,
         block_contents: dict[tuple[int, int], str] | None = None,
+        tile_themes: dict[tuple[int, int], str] | None = None,
     ) -> None:
         self.grid = [row[:] for row in grid]
         self.tile_size = tile_size
         self.height = len(self.grid)
         self.width = len(self.grid[0]) if self.height > 0 else 0
         self.block_contents: dict[tuple[int, int], str] = dict(block_contents or {})
+        self.tile_themes: dict[tuple[int, int], str] = dict(tile_themes or {})
         self.triggered_blocks: set[tuple[int, int]] = set()
         self.bridge_collapsed: bool = False
+
+    def get_tile_theme(self, tx: int, ty: int, default_theme: str) -> str:
+        """Return per-tile theme override or fall back to level default."""
+        return self.tile_themes.get((tx, ty), default_theme)
+
+    def set_tile_theme(self, tx: int, ty: int, theme: str) -> None:
+        """Assign a theme override to a tile coordinate if in bounds."""
+        if self.in_bounds(tx, ty):
+            self.tile_themes[(tx, ty)] = theme
 
     @property
     def pixel_width(self) -> float:
@@ -248,9 +261,7 @@ class TileMap:
                     result.append((tx, ty, self.tile_aabb(tx, ty)))
         return result
 
-    def trigger_block(
-        self, tx: int, ty: int, can_break_bricks: bool
-    ) -> tuple[str, str | None]:
+    def trigger_block(self, tx: int, ty: int, can_break_bricks: bool) -> tuple[str, str | None]:
         """Trigger a block bumped from below.
 
         Returns:

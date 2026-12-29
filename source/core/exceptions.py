@@ -33,3 +33,4 @@ class DomainInvariantError(MarioGameError):
 
 class AuthenticationError(MarioGameError):
     """Raised when sign-up, sign-in, or account validation fails."""
+

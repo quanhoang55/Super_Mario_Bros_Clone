@@ -1,0 +1,112 @@
+@startuml pattern_03_observer
+title Pattern 03: GoF Observer Pattern (Behavioral, Cross-Layer Core <-> App) - HUD Telemetry & Domain Events
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam roundcorner 6
+
+package "source.core.rules.session" <<Folder>> {
+  class GameSession <<Subject>> {
+    - _observers: list[IHudObserver]
+    - _frame_events: list[str]
+    + player: PlayerEntity
+    + level: LevelData
+    + state: GameState
+    + camera: CameraWindow
+    + combo_multiplier: int
+    --
+    + observer_count() : int
+    + subscribe(observer: IHudObserver) : None
+    + unsubscribe(observer: IHudObserver) : None
+    + clear_observers() : None
+    + emit_event(event_type: str, payload: dict[str, Any]) : None
+    + tick(dt: float) : None
+    + start_level(...) : None
+    + load_from_save(save_game: SaveGame) : None
+    - _notify_hud() : None
+  }
+}
+
+package "source.core.ports" <<Folder>> {
+  interface IHudObserver <<Observer Port>> {
+    + {abstract} on_hud_updated(snapshot: HudSnapshot) : None
+    + {abstract} on_event(event_type: str, payload: dict[str, Any]) : None
+  }
+
+  class HudSnapshot <<dataclass(frozen=True)>> {
+    + score: int
+    + coins: int
+    + lives: int
+    + time_left: float
+    + level_id: str
+    + mode_id: str
+    + player_form: str
+    + game_state: str
+    + boss_hp: int | None
+    + boss_max_hp: int | None
+    + boss_enraged: bool
+    + combo_multiplier: int
+    + events: tuple[str, ...]
+  }
+}
+
+package "source.app.views.world_views & pool" <<Folder>> {
+  class HudView <<ConcreteObserver>> {
+    + latest_snapshot: HudSnapshot | None
+    - _attached_session: GameSession | None
+    + boss_bar: BossHpBar
+    + score_pool: GenericPool[ScorePopUp]
+    + brick_pool: GenericPool[BrickPiece]
+    + spark_pool: GenericPool[FireBallEffect]
+    --
+    + attach(session: GameSession) : None
+    + detach() : None
+    + on_hud_updated(snapshot: HudSnapshot) : None
+    + on_event(event_type: str, payload: dict[str, Any]) : None
+    + update_particles(dt: float) : None
+    + reset_pools() : None
+    + render(surface, cam_x, cam_y) : None
+  }
+
+  class BossHpBar {
+    + render(surface: pygame.Surface, snapshot: HudSnapshot) : None
+  }
+
+  class "GenericPool<T>" as GenericPool {
+    + acquire() : T
+    + release(item: T) : None
+    + release_all() : None
+    + active_items() : tuple[T, ...]
+  }
+}
+
+package "source.app.bootstrap & states" <<Folder>> {
+  class AppContext <<Lifecycle Wiring>> {
+    + session: GameSession
+    + hud_view: HudView
+    + try_load_slot(slot: int) : bool
+  }
+}
+
+package "tests.conftest" <<Folder>> {
+  class SpyHudObserver <<TestObserver>> {
+    + snapshots: list[HudSnapshot]
+    + events: list[tuple[str, dict[str, Any]]]
+    --
+    + on_hud_updated(snapshot: HudSnapshot) : None
+    + on_event(event_type: str, payload: dict[str, Any]) : None
+  }
+}
+
+GameSession o--> "*" IHudObserver : - _observers\nnotify() / emit_event()
+GameSession ..> HudSnapshot : builds & pushes
+IHudObserver ..> HudSnapshot : receives
+IHudObserver <|.. HudView
+IHudObserver <|.. SpyHudObserver
+HudView o--> "0..1" GameSession : - _attached_session\nattach() / detach()
+HudView *--> "1" BossHpBar : + boss_bar
+HudView *--> "3" GenericPool : score_pool / brick_pool / spark_pool
+AppContext ..> HudView : reset_pools() & attach()
+AppContext ..> GameSession : manages lifecycle
+@enduml

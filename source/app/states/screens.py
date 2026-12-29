@@ -12,9 +12,7 @@ from source.core.exceptions import AuthenticationError
 
 
 def _short_level_label(level_id: str) -> str:
-    stage_num = (
-        level_id.replace("level_", "").replace("_final_boss", "").replace("_boss", "")
-    )
+    stage_num = level_id.replace("level_", "").replace("_final_boss", "").replace("_boss", "")
     return f"1-{stage_num}" if stage_num.isdigit() else level_id.upper()
 
 
@@ -57,9 +55,7 @@ def _draw_scenic_overworld(surface: pygame.Surface, sprites: SpriteLibrary) -> N
     if bush_wide is not None:
         surface.blit(bush_wide, (190, ground_top - bush_wide.get_height()))
     if castle is not None:
-        surface.blit(
-            castle, (w - castle.get_width() - 28, ground_top - castle.get_height())
-        )
+        surface.blit(castle, (w - castle.get_width() - 28, ground_top - castle.get_height()))
 
     ground_tile = sprites.get_tile_surface("GROUND", "overworld", 0, 32)
     for gx in range(0, w, 32):
@@ -83,9 +79,7 @@ def _draw_scenic_overworld(surface: pygame.Surface, sprites: SpriteLibrary) -> N
         surface.blit(brick_tile, (96, ground_top - 128))
         surface.blit(brick_tile, (160, ground_top - 128))
 
-    goomba = sprites.get_enemy_frame(
-        "goomba", "PATROL", int(t_sec * 5.0) % 2, "overworld", 30, 30
-    )
+    goomba = sprites.get_enemy_frame("goomba", "PATROL", int(t_sec * 5.0) % 2, "overworld", 30, 30)
     surface.blit(goomba, (630, ground_top - 30))
 
 
@@ -134,18 +128,12 @@ def _draw_menu_list(
     _draw_panel(surface, panel, border_col=accent)
 
     t_surf = title_font.render(title, True, accent)
-    _draw_shadow_text(
-        surface, title_font, title, accent, ((w - t_surf.get_width()) // 2, 68)
-    )
+    _draw_shadow_text(surface, title_font, title, accent, ((w - t_surf.get_width()) // 2, 68))
 
     if subtitle:
         s_surf = sub_font.render(subtitle, True, (185, 208, 240))
         _draw_shadow_text(
-            surface,
-            sub_font,
-            subtitle,
-            (185, 208, 240),
-            ((w - s_surf.get_width()) // 2, 108),
+            surface, sub_font, subtitle, (185, 208, 240), ((w - s_surf.get_width()) // 2, 108)
         )
 
     step = 32 if compact else 40
@@ -165,8 +153,7 @@ def _draw_menu_list(
             surface.blit(hl, (panel.x + 36, ly - 2))
             if cursor is not None:
                 surface.blit(
-                    cursor,
-                    (cursor_x, ly + (surf.get_height() - cursor.get_height()) // 2),
+                    cursor, (cursor_x, ly + (surf.get_height() - cursor.get_height()) // 2)
                 )
         _draw_shadow_text(surface, opt_font, label, color, (list_x, ly))
 
@@ -261,9 +248,7 @@ class TitleMenuState(UIScreenState):
         if logo is not None:
             lx = (w - logo.get_width()) // 2
             ly = 12
-            shadow = pygame.Surface(
-                (logo.get_width(), logo.get_height()), pygame.SRCALPHA
-            )
+            shadow = pygame.Surface((logo.get_width(), logo.get_height()), pygame.SRCALPHA)
             shadow.fill((0, 0, 0, 90))
             surface.blit(shadow, (lx + 5, ly + 5))
             surface.blit(logo, (lx, ly))
@@ -289,7 +274,9 @@ class TitleMenuState(UIScreenState):
         else:
             banner_border = (86, 226, 138)
             banner_col = (146, 255, 186)
-            banner_text = f"PLAYER: {ctx.current_username}  |  TOTAL HIGH SCORE: {ctx.current_total_score}"
+            banner_text = (
+                f"PLAYER: {ctx.current_username}  |  TOTAL HIGH SCORE: {ctx.current_total_score}"
+            )
         _draw_panel(surface, banner_rect, bg_alpha=215, border_col=banner_border)
         banner_font = pygame.font.SysFont("monospace", 13, bold=True)
         b_surf = banner_font.render(banner_text, True, banner_col)
@@ -330,11 +317,7 @@ class TitleMenuState(UIScreenState):
         hint = "Arrows/WASD: Move  |  Space/W/Up: Jump  |  X: Fire/Ice  |  ESC: Pause"
         h_surf = sub_font.render(hint, True, (255, 245, 200))
         _draw_shadow_text(
-            surface,
-            sub_font,
-            hint,
-            (255, 245, 200),
-            ((w - h_surf.get_width()) // 2, h - 21),
+            surface, sub_font, hint, (255, 245, 200), ((w - h_surf.get_width()) // 2, h - 21)
         )
 
 
@@ -353,15 +336,7 @@ class AuthState(UIScreenState):
 
     def _row_keys(self) -> list[str]:
         if self.mode == "signup":
-            return [
-                "tabs",
-                "username",
-                "password",
-                "confirm",
-                "submit",
-                "guest",
-                "back",
-            ]
+            return ["tabs", "username", "password", "confirm", "submit", "guest", "back"]
         return ["tabs", "username", "password", "submit", "guest", "back"]
 
     def _switch_mode(self, new_mode: str) -> None:
@@ -496,11 +471,7 @@ class AuthState(UIScreenState):
         heading = "PLAYER ACCOUNT"
         t_surf = title_font.render(heading, True, (255, 220, 75))
         _draw_shadow_text(
-            surface,
-            title_font,
-            heading,
-            (255, 220, 75),
-            ((w - t_surf.get_width()) // 2, 50),
+            surface, title_font, heading, (255, 220, 75), ((w - t_surf.get_width()) // 2, 50)
         )
 
         # Mode Tabs
@@ -522,16 +493,12 @@ class AuthState(UIScreenState):
         ):
             is_active = self.mode == mode_name
             bg = (42, 68, 120) if is_active else (22, 26, 44)
-            border = (
-                (255, 222, 88)
-                if active_key == "tabs" and is_active
-                else ((118, 226, 255) if is_active else (90, 102, 132))
+            border = (255, 222, 88) if active_key == "tabs" and is_active else (
+                (118, 226, 255) if is_active else (90, 102, 132)
             )
             pygame.draw.rect(surface, bg, rect, border_radius=5)
             pygame.draw.rect(surface, border, rect, 2, border_radius=5)
-            lbl = label_font.render(
-                text, True, (255, 255, 255) if is_active else (170, 182, 206)
-            )
+            lbl = label_font.render(text, True, (255, 255, 255) if is_active else (170, 182, 206))
             _draw_shadow_text(
                 surface,
                 label_font,
@@ -555,9 +522,7 @@ class AuthState(UIScreenState):
         for fkey, flabel, fval, fidx in fields:
             is_focus = active_key == fkey
             l_col = (255, 242, 128) if is_focus else (208, 218, 238)
-            _draw_shadow_text(
-                surface, label_font, flabel, l_col, (panel.x + 34, y_pos + 7)
-            )
+            _draw_shadow_text(surface, label_font, flabel, l_col, (panel.x + 34, y_pos + 7))
 
             box = pygame.Rect(field_x, y_pos, field_w, 32)
             self._hitboxes.append((box, fidx))
@@ -573,19 +538,11 @@ class AuthState(UIScreenState):
             if not fval and not is_focus:
                 placeholder = "3-18 chars" if fkey == "username" else "min 4 chars"
                 _draw_shadow_text(
-                    surface,
-                    small_font,
-                    placeholder,
-                    (105, 118, 142),
-                    (box.x + 10, box.y + 8),
+                    surface, small_font, placeholder, (105, 118, 142), (box.x + 10, box.y + 8)
                 )
             else:
                 _draw_shadow_text(
-                    surface,
-                    input_font,
-                    shown[-28:],
-                    (248, 250, 255),
-                    (box.x + 10, box.y + 6),
+                    surface, input_font, shown[-28:], (248, 250, 255), (box.x + 10, box.y + 6)
                 )
             y_pos += 44
 
@@ -601,9 +558,7 @@ class AuthState(UIScreenState):
                 ((w - err_surf.get_width()) // 2, msg_y),
             )
         else:
-            info = (
-                "Signed-in players auto-save all level high scores to the Leaderboard."
-            )
+            info = "Signed-in players auto-save all level high scores to the Leaderboard."
             inf_surf = small_font.render(info, True, (165, 210, 235))
             _draw_shadow_text(
                 surface,
@@ -626,9 +581,7 @@ class AuthState(UIScreenState):
             is_focus = active_key == bkey
             brect = pygame.Rect((w - 290) // 2, btn_y, 290, 30)
             self._hitboxes.append((brect, bidx))
-            pygame.draw.rect(
-                surface, bbg if is_focus else (26, 30, 48), brect, border_radius=5
-            )
+            pygame.draw.rect(surface, bbg if is_focus else (26, 30, 48), brect, border_radius=5)
             pygame.draw.rect(
                 surface,
                 (255, 235, 100) if is_focus else (112, 124, 156),
@@ -668,8 +621,21 @@ class LevelSelectState(UIScreenState):
 
     def _build_entries(self, ctx: AppContext) -> list[tuple[str, str, str]]:
         entries: list[tuple[str, str, str]] = []
+        campaign_order: list[str] = []
+        for mode in ctx.modes_cache:
+            if mode.mode_id == "campaign":
+                campaign_order = list(mode.level_ids)
+                break
+        levels_by_id = {lv.level_id: lv for lv in ctx.levels_cache}
+        seen: set[str] = set()
+        for lid in campaign_order:
+            lv = levels_by_id.get(lid)
+            if lv is not None:
+                entries.append((f"Campaign: {lv.name}", lv.level_id, "campaign"))
+                seen.add(lid)
         for lv in ctx.levels_cache:
-            entries.append((f"Campaign: {lv.name}", lv.level_id, "campaign"))
+            if lv.level_id not in seen:
+                entries.append((f"Campaign: {lv.name}", lv.level_id, "campaign"))
         for mode in ctx.modes_cache:
             if mode.mode_id != "campaign" and mode.level_ids:
                 for idx, lid in enumerate(mode.level_ids, start=1):
@@ -835,11 +801,7 @@ class PauseState(UIScreenState):
         opt_font = pygame.font.SysFont("monospace", 21, bold=True)
         t_surf = title_font.render("PAUSED", True, (255, 220, 80))
         _draw_shadow_text(
-            surface,
-            title_font,
-            "PAUSED",
-            (255, 220, 80),
-            ((w - t_surf.get_width()) // 2, 94),
+            surface, title_font, "PAUSED", (255, 220, 80), ((w - t_surf.get_width()) // 2, 94)
         )
 
         acct_txt = (
@@ -970,27 +932,13 @@ class LeaderboardState(UIScreenState):
             self.tab_idx = (self.tab_idx - 1) % len(self.tabs)
         elif event.key in (pygame.K_RIGHT, pygame.K_d):
             self.tab_idx = (self.tab_idx + 1) % len(self.tabs)
-        elif self.tabs[self.tab_idx] == "users" and event.key in (
-            pygame.K_UP,
-            pygame.K_w,
-        ):
-            total = (
-                len(ctx.account_repo.get_leaderboard())
-                if ctx.account_repo is not None
-                else 0
-            )
+        elif self.tabs[self.tab_idx] == "users" and event.key in (pygame.K_UP, pygame.K_w):
+            total = len(ctx.account_repo.get_leaderboard()) if ctx.account_repo is not None else 0
             if total > 0:
                 self.selected_user = (self.selected_user - 1) % total
                 self._sync_scroll(total)
-        elif self.tabs[self.tab_idx] == "users" and event.key in (
-            pygame.K_DOWN,
-            pygame.K_s,
-        ):
-            total = (
-                len(ctx.account_repo.get_leaderboard())
-                if ctx.account_repo is not None
-                else 0
-            )
+        elif self.tabs[self.tab_idx] == "users" and event.key in (pygame.K_DOWN, pygame.K_s):
+            total = len(ctx.account_repo.get_leaderboard()) if ctx.account_repo is not None else 0
             if total > 0:
                 self.selected_user = (self.selected_user + 1) % total
                 self._sync_scroll(total)
@@ -1013,9 +961,7 @@ class LeaderboardState(UIScreenState):
         tab = self.tabs[self.tab_idx]
         left_x = panel.x + 24
         heading = "LEADERBOARD & HIGH SCORES"
-        _draw_shadow_text(
-            surface, title_font, heading, (255, 215, 70), (left_x, panel.y + 14)
-        )
+        _draw_shadow_text(surface, title_font, heading, (255, 215, 70), (left_x, panel.y + 14))
 
         tab_labels = [
             ("users", "ALL PLAYERS"),
@@ -1031,10 +977,7 @@ class LeaderboardState(UIScreenState):
             tw = lbl_surf.get_width() + 20
             trect = pygame.Rect(tab_x, tab_y, tw, 24)
             pygame.draw.rect(
-                surface,
-                (46, 74, 128) if is_active else (24, 28, 46),
-                trect,
-                border_radius=4,
+                surface, (46, 74, 128) if is_active else (24, 28, 46), trect, border_radius=4
             )
             pygame.draw.rect(
                 surface,
@@ -1057,9 +1000,7 @@ class LeaderboardState(UIScreenState):
             if tab == "users"
             else "Left/Right: Switch Tab  |  ESC/Enter: Back"
         )
-        _draw_shadow_text(
-            surface, small_font, sub_txt, (180, 200, 230), (left_x, panel.y + 76)
-        )
+        _draw_shadow_text(surface, small_font, sub_txt, (180, 200, 230), (left_x, panel.y + 76))
 
         if tab == "users":
             self._render_user_leaderboard(ctx, surface, panel, row_font, small_font)
@@ -1085,64 +1026,36 @@ class LeaderboardState(UIScreenState):
         col_medal = left_x + 528
 
         hdr_y = panel.y + 100
-        _draw_shadow_text(
-            surface, small_font, "RANK", (152, 205, 255), (col_rank, hdr_y)
-        )
-        _draw_shadow_text(
-            surface, small_font, "PLAYER", (152, 205, 255), (col_player, hdr_y)
-        )
-        _draw_shadow_text(
-            surface, small_font, "SCORE", (152, 205, 255), (col_score, hdr_y)
-        )
-        _draw_shadow_text(
-            surface, small_font, "STAGE", (152, 205, 255), (col_stage, hdr_y)
-        )
-        _draw_shadow_text(
-            surface, small_font, "TIME", (152, 205, 255), (col_time, hdr_y)
-        )
-        _draw_shadow_text(
-            surface, small_font, "MEDAL", (152, 205, 255), (col_medal, hdr_y)
-        )
+        _draw_shadow_text(surface, small_font, "RANK", (152, 205, 255), (col_rank, hdr_y))
+        _draw_shadow_text(surface, small_font, "PLAYER", (152, 205, 255), (col_player, hdr_y))
+        _draw_shadow_text(surface, small_font, "SCORE", (152, 205, 255), (col_score, hdr_y))
+        _draw_shadow_text(surface, small_font, "STAGE", (152, 205, 255), (col_stage, hdr_y))
+        _draw_shadow_text(surface, small_font, "TIME", (152, 205, 255), (col_time, hdr_y))
+        _draw_shadow_text(surface, small_font, "MEDAL", (152, 205, 255), (col_medal, hdr_y))
         pygame.draw.line(
-            surface,
-            (86, 104, 146),
-            (left_x, hdr_y + 18),
-            (panel.right - 24, hdr_y + 18),
-            1,
+            surface, (86, 104, 146), (left_x, hdr_y + 18), (panel.right - 24, hdr_y + 18), 1
         )
 
         entries = ctx.highscore_repo.get_top_scores(mode)
         if not entries:
             msg = "No signed-in stage clear records yet."
-            _draw_shadow_text(
-                surface, row_font, msg, (220, 225, 238), (left_x, hdr_y + 42)
-            )
+            _draw_shadow_text(surface, row_font, msg, (220, 225, 238), (left_x, hdr_y + 42))
             return
 
         for idx, entry in enumerate(entries[:10]):
             y_pos = hdr_y + 26 + idx * 26
             lvl_short = _short_level_label(entry.level_id)
             row_col = self._MEDAL_COLORS.get(entry.medal, (238, 240, 250))
-            _draw_shadow_text(
-                surface, row_font, f"{idx + 1}.", row_col, (col_rank, y_pos)
-            )
+            _draw_shadow_text(surface, row_font, f"{idx + 1}.", row_col, (col_rank, y_pos))
             _draw_shadow_text(
                 surface, row_font, entry.player_name[:15], row_col, (col_player, y_pos)
             )
-            _draw_shadow_text(
-                surface, row_font, f"{entry.score:07d}", row_col, (col_score, y_pos)
-            )
+            _draw_shadow_text(surface, row_font, f"{entry.score:07d}", row_col, (col_score, y_pos))
             _draw_shadow_text(surface, row_font, lvl_short, row_col, (col_stage, y_pos))
             _draw_shadow_text(
-                surface,
-                row_font,
-                f"{entry.clear_time:5.1f}s",
-                row_col,
-                (col_time, y_pos),
+                surface, row_font, f"{entry.clear_time:5.1f}s", row_col, (col_time, y_pos)
             )
-            _draw_shadow_text(
-                surface, row_font, entry.medal, row_col, (col_medal, y_pos)
-            )
+            _draw_shadow_text(surface, row_font, entry.medal, row_col, (col_medal, y_pos))
 
     def _render_user_leaderboard(
         self,
@@ -1153,14 +1066,10 @@ class LeaderboardState(UIScreenState):
         small_font: pygame.font.Font,
     ) -> None:
         left_x = panel.x + 24
-        entries = (
-            ctx.account_repo.get_leaderboard() if ctx.account_repo is not None else []
-        )
+        entries = ctx.account_repo.get_leaderboard() if ctx.account_repo is not None else []
         if not entries:
             msg = "No accounts registered yet. Sign up to record your score!"
-            _draw_shadow_text(
-                surface, row_font, msg, (220, 225, 238), (left_x, panel.y + 130)
-            )
+            _draw_shadow_text(surface, row_font, msg, (220, 225, 238), (left_x, panel.y + 130))
             return
 
         self._sync_scroll(len(entries))
@@ -1170,37 +1079,23 @@ class LeaderboardState(UIScreenState):
         col_total = left_x + 452
 
         hdr_y = panel.y + 100
-        _draw_shadow_text(
-            surface, small_font, "RANK", (152, 205, 255), (col_rank, hdr_y)
-        )
-        _draw_shadow_text(
-            surface, small_font, "PLAYER", (152, 205, 255), (col_player, hdr_y)
-        )
-        _draw_shadow_text(
-            surface, small_font, "LEVELS", (152, 205, 255), (col_levels, hdr_y)
-        )
+        _draw_shadow_text(surface, small_font, "RANK", (152, 205, 255), (col_rank, hdr_y))
+        _draw_shadow_text(surface, small_font, "PLAYER", (152, 205, 255), (col_player, hdr_y))
+        _draw_shadow_text(surface, small_font, "LEVELS", (152, 205, 255), (col_levels, hdr_y))
         _draw_shadow_text(
             surface, small_font, "TOTAL SCORE", (152, 205, 255), (col_total, hdr_y)
         )
         pygame.draw.line(
-            surface,
-            (86, 104, 146),
-            (left_x, hdr_y + 18),
-            (panel.right - 24, hdr_y + 18),
-            1,
+            surface, (86, 104, 146), (left_x, hdr_y + 18), (panel.right - 24, hdr_y + 18), 1
         )
 
-        visible = entries[
-            self.scroll_offset : self.scroll_offset + self.MAX_VISIBLE_USERS
-        ]
+        visible = entries[self.scroll_offset : self.scroll_offset + self.MAX_VISIBLE_USERS]
         active_username = ctx.current_user.username.lower() if ctx.current_user else ""
         for idx, entry in enumerate(visible):
             abs_idx = self.scroll_offset + idx
             y_pos = hdr_y + 26 + idx * 25
             is_selected = abs_idx == self.selected_user
-            is_self = bool(
-                active_username and entry.username.lower() == active_username
-            )
+            is_self = bool(active_username and entry.username.lower() == active_username)
 
             if is_selected:
                 hl = pygame.Surface((panel.width - 44, 22), pygame.SRCALPHA)
@@ -1219,16 +1114,10 @@ class LeaderboardState(UIScreenState):
                 col = (126, 250, 178)
 
             player_txt = f"{entry.username} [YOU]" if is_self else entry.username
-            _draw_shadow_text(
-                surface, row_font, f"#{entry.rank}", col, (col_rank, y_pos)
-            )
+            _draw_shadow_text(surface, row_font, f"#{entry.rank}", col, (col_rank, y_pos))
             _draw_shadow_text(surface, row_font, player_txt, col, (col_player, y_pos))
             _draw_shadow_text(
-                surface,
-                row_font,
-                f"{entry.levels_completed:2d}",
-                col,
-                (col_levels, y_pos),
+                surface, row_font, f"{entry.levels_completed:2d}", col, (col_levels, y_pos)
             )
             _draw_shadow_text(
                 surface, row_font, f"{entry.total_score:07d}", col, (col_total, y_pos)
@@ -1239,7 +1128,9 @@ class LeaderboardState(UIScreenState):
         detail_rect = pygame.Rect(panel.x + 22, panel.bottom - 94, panel.width - 44, 72)
         _draw_panel(surface, detail_rect, bg_alpha=180, border_col=(96, 128, 178))
 
-        title_line = f"{selected_entry.username}'s Level Best Breakdown ({len(entries)} users total):"
+        title_line = (
+            f"{selected_entry.username}'s Level Best Breakdown ({len(entries)} users total):"
+        )
         _draw_shadow_text(
             surface,
             small_font,
@@ -1323,9 +1214,7 @@ class GameOverState(UIScreenState):
             sub = f"Stage Score: {ctx.session.level_score}  |  Guest Mode (Not Saved)"
         else:
             total = (
-                self.saved_total
-                if self.saved_total is not None
-                else ctx.current_total_score
+                self.saved_total if self.saved_total is not None else ctx.current_total_score
             )
             sub = (
                 f"Stage Score: {ctx.session.level_score}  |  "
@@ -1354,9 +1243,7 @@ class VictoryState(UIScreenState):
         self.updated_total_score = 0
 
     def on_enter(self, ctx: AppContext) -> None:
-        mode = next(
-            (m for m in ctx.modes_cache if m.mode_id == ctx.current_mode_id), None
-        )
+        mode = next((m for m in ctx.modes_cache if m.mode_id == ctx.current_mode_id), None)
         elapsed = ctx.session.elapsed_time
         self.medal = "NONE"
         if mode is not None and mode.medal_thresholds:
@@ -1407,13 +1294,9 @@ class VictoryState(UIScreenState):
             choice = self.options[self.selected]
             if choice == "Next Stage":
                 if ctx.current_mode_id == "boss_rush":
-                    mode = next(
-                        (m for m in ctx.modes_cache if m.mode_id == "boss_rush"), None
-                    )
+                    mode = next((m for m in ctx.modes_cache if m.mode_id == "boss_rush"), None)
                     boss_levels = (
-                        mode.level_ids
-                        if mode is not None and mode.level_ids
-                        else ["level_5_boss"]
+                        mode.level_ids if mode is not None and mode.level_ids else ["level_5_boss"]
                     )
                     next_stage = ctx.boss_rush_stage + 1
                     _start_game(
@@ -1425,12 +1308,7 @@ class VictoryState(UIScreenState):
                     )
                 else:
                     mode = next(
-                        (
-                            m
-                            for m in ctx.modes_cache
-                            if m.mode_id == ctx.current_mode_id
-                        ),
-                        None,
+                        (m for m in ctx.modes_cache if m.mode_id == ctx.current_mode_id), None
                     )
                     if mode is not None:
                         idx = mode.level_ids.index(ctx.session.level.level_id)
@@ -1452,7 +1330,9 @@ class VictoryState(UIScreenState):
         return
 
     def render(self, ctx: AppContext, surface: pygame.Surface) -> None:
-        subtitle = f"Stage: {ctx.session.level_score}  |  Time: {ctx.session.elapsed_time:.1f}s"
+        subtitle = (
+            f"Stage: {ctx.session.level_score}  |  Time: {ctx.session.elapsed_time:.1f}s"
+        )
         if self.medal != "NONE":
             subtitle += f"  |  Medal: {self.medal}"
         if self.saved_to_leaderboard:

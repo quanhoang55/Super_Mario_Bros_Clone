@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="inherit" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="14" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#0284C7" stroke-width="1.8"/>
+    </marker>
+    <style>
+      .title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 25px; font-weight: bold; fill: #0F172A; }
+      .subtitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13.5px; fill: #475569; }
+      .pkg-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #334155; }
+      .stereo { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-style: italic; fill: #334155; }
+      .cls-name { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 14.5px; font-weight: bold; fill: #0F172A; }
+      .cls-abs { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 14.5px; font-weight: bold; font-style: italic; fill: #4C1D95; }
+      .member { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; fill: #1E293B; }
+      .rel-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-weight: bold; fill: #1E293B; }
+      .note-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #854D0E; }
+      .note-body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; fill: #422006; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <rect x="30" y="20" width="1860" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="54" y="51" class="title">Pattern 02 — GoF Factory / Registry Pattern (Creational): Data-Driven Entity &amp; Item Instantiation</text>
+  <text x="54" y="73" class="subtitle">Modules: source/core/entities/registry.py, enemy.py, boss.py, items.py, source/core/rules/{session,rule_engine}.py, source/infra/level_loader.py</text>
+  <rect x="1632" y="34" width="236" height="38" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+  <text x="1750" y="58" text-anchor="middle" class="pkg-label" fill="#166534">Creational Pattern (UML 2.5)</text>
+
+  <!-- Top Row: Clients & Factory Registry -->
+  <!-- Infra Client: JsonLevelLoader -->
+  <rect x="30" y="108" width="380" height="190" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+  <rect x="30" y="108" width="235" height="25" rx="4" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2"/>
+  <text x="42" y="125" class="pkg-label">source.infra.level_loader</text>
+
+  <rect x="48" y="146" width="344" height="136" rx="5" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>
+  <rect x="48" y="146" width="344" height="42" rx="5" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.8"/>
+  <text x="220" y="163" text-anchor="middle" class="stereo">&lt;&lt;Infra Data Source&gt;&gt;</text>
+  <text x="220" y="181" text-anchor="middle" class="cls-name">JsonLevelLoader(ILevelLoader)</text>
+  <text x="62" y="209" class="member">+ load_level(level_id: str) : LevelData</text>
+  <text x="62" y="227" class="member">+ parse_level_dict(raw) : LevelData</text>
+  <text x="62" y="248" class="note-body">Reads JSON string keys: "goomba",</text>
+  <text x="62" y="266" class="note-body">"bowser", "mushroom", "ice_flower", ...</text>
+
+  <!-- Core Clients: GameSession & MarioRuleEngine -->
+  <rect x="440" y="108" width="510" height="190" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+  <rect x="440" y="108" width="185" height="25" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="452" y="125" class="pkg-label">source.core.rules</text>
+
+  <rect x="456" y="146" width="248" height="136" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="456" y="146" width="248" height="42" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="580" y="163" text-anchor="middle" class="stereo">&lt;&lt;Client&gt;&gt;</text>
+  <text x="580" y="181" text-anchor="middle" class="cls-name">GameSession</text>
+  <text x="468" y="208" class="member">- _enemies: list[EnemyEntity]</text>
+  <text x="468" y="226" class="member">- _items: list[ItemEntity]</text>
+  <text x="468" y="246" class="member">- _populate_level_entities()</text>
+  <text x="468" y="264" class="member">+ load_from_save(save_game)</text>
+
+  <rect x="718" y="146" width="216" height="136" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="718" y="146" width="216" height="42" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="826" y="163" text-anchor="middle" class="stereo">&lt;&lt;Client&gt;&gt;</text>
+  <text x="826" y="181" text-anchor="middle" class="cls-name">MarioRuleEngine</text>
+  <text x="730" y="208" class="member">+ resolve_block_bump(</text>
+  <text x="730" y="226" class="member">   player, tx, ty, session)</text>
+  <text x="730" y="248" class="note-body">Calls create_item() on</text>
+  <text x="730" y="266" class="note-body">? / Brick block hit</text>
+
+  <!-- Central Registry / Factory Module -->
+  <rect x="985" y="108" width="905" height="236" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="985" y="108" width="280" height="25" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2"/>
+  <text x="997" y="125" class="pkg-label">source.core.entities.registry</text>
+
+  <rect x="1008" y="142" width="858" height="190" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+  <rect x="1008" y="142" width="858" height="42" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+  <text x="1437" y="159" text-anchor="middle" class="stereo">&lt;&lt;Registry Factory Module&gt;&gt;</text>
+  <text x="1437" y="177" text-anchor="middle" class="cls-name">registry.py  (Open-Closed Principle via Decorator Registration)</text>
+  <line x1="1008" y1="184" x2="1866" y2="184" stroke="#15803D" stroke-width="1.3"/>
+  <text x="1024" y="203" class="member">- _ENEMY_REGISTRY: dict[str, EnemyFactory]  ("goomba", "koopa", "fly_koopa",</text>
+  <text x="1024" y="220" class="member">    "fire_koopa", "piranha", "hammer_bro", "bowser")</text>
+  <text x="1024" y="238" class="member">- _ITEM_REGISTRY: dict[str, ItemFactory]    ("mushroom", "life_mushroom", "fire_flower", "ice_flower", "star", "coin")</text>
+  <line x1="1008" y1="248" x2="1866" y2="248" stroke="#15803D" stroke-width="1.1"/>
+  <text x="1024" y="267" class="member">+ @register_enemy(enemy_type: str)        + create_enemy(enemy_type, pos, **kwargs) : EnemyEntity</text>
+  <text x="1024" y="285" class="member">+ @register_item(item_type: str)          + create_item(item_type, pos, **kwargs) : ItemEntity</text>
+  <text x="1024" y="303" class="member">+ list_registered_enemies() : tuple[str,...]   + list_registered_items() : tuple[str,...]</text>
+  <text x="1024" y="322" class="note-body">Raises EntityRegistryError on empty key, duplicate registration, or unknown enemy/item type.</text>
+
+  <!-- Left Half Bottom: Enemy Product Hierarchy -->
+  <rect x="30" y="370" width="1080" height="535" rx="6" fill="#FCFAFF" stroke="#7E22CE" stroke-width="1.5"/>
+  <rect x="30" y="370" width="380" height="25" rx="4" fill="#E9D5FF" stroke="#7E22CE" stroke-width="1.2"/>
+  <text x="42" y="387" class="pkg-label">source.core.entities.enemy &amp; boss (Enemy Products)</text>
+
+  <!-- EnemyEntity Abstract/Base Product -->
+  <rect x="300" y="408" width="540" height="172" rx="5" fill="#FAF5FF" stroke="#7E22CE" stroke-width="2"/>
+  <rect x="300" y="408" width="540" height="44" rx="5" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <text x="570" y="425" text-anchor="middle" class="stereo">&lt;&lt;Product Base&gt;&gt;</text>
+  <text x="570" y="444" text-anchor="middle" class="cls-abs">EnemyEntity(CharacterEntity)</text>
+  <line x1="300" y1="452" x2="840" y2="452" stroke="#7E22CE" stroke-width="1.3"/>
+  <text x="315" y="472" class="member">+ enemy_type: str = "enemy"  |  + strategy: IAIStrategy  |  + state: EnemyState</text>
+  <text x="315" y="490" class="member">+ think(player, level, dt)   |  + can_be_stomped() / is_kickable()</text>
+  <text x="315" y="508" class="member">+ on_stomp(player, session)  |  + on_kick(player, direction, session)</text>
+  <text x="315" y="526" class="member">+ on_hit_by_fireball(...)    |  + on_hit_by_ice(session)</text>
+  <text x="315" y="544" class="member">+ to_snapshot() : EnemySnapshot  |  + restore_from_snapshot(snap)</text>
+  <text x="315" y="564" class="note-body">Registered classes auto-bind via @register_enemy on module import in session.py.</text>
+
+  <!-- Concrete Enemy Cards -->
+  <!-- Goomba -->
+  <rect x="46" y="622" width="152" height="106" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="46" y="622" width="152" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="122" y="637" text-anchor="middle" class="stereo">@register("goomba")</text>
+  <text x="122" y="654" text-anchor="middle" class="cls-name">Goomba</text>
+  <text x="56" y="680" class="member">+ PatrolStrategy</text>
+  <text x="56" y="698" class="member">+ score=100, hp=1</text>
+  <text x="56" y="716" class="member">+ flat on stomp</text>
+
+  <!-- Koopa -->
+  <rect x="210" y="622" width="168" height="106" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="210" y="622" width="168" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="294" y="637" text-anchor="middle" class="stereo">@register("koopa")</text>
+  <text x="294" y="654" text-anchor="middle" class="cls-name">Koopa</text>
+  <text x="220" y="680" class="member">+ shell_speed=340</text>
+  <text x="220" y="698" class="member">+ on_stomp()-&gt;shell</text>
+  <text x="220" y="716" class="member">+ on_kick()-&gt;slide</text>
+
+  <!-- FlyKoopa (under Koopa!) -->
+  <rect x="200" y="772" width="188" height="114" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="200" y="772" width="188" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="294" y="787" text-anchor="middle" class="stereo">@register("fly_koopa")</text>
+  <text x="294" y="804" text-anchor="middle" class="cls-name">FlyKoopa(Koopa)</text>
+  <text x="210" y="830" class="member">+ winged: bool = True</text>
+  <text x="210" y="848" class="member">+ ChaseStrategy(hover)</text>
+  <text x="210" y="866" class="member">+ loses wings on stomp</text>
+
+  <!-- FireKoopa -->
+  <rect x="392" y="622" width="168" height="106" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="392" y="622" width="168" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="476" y="637" text-anchor="middle" class="stereo">@register("fire_koopa")</text>
+  <text x="476" y="654" text-anchor="middle" class="cls-name">FireKoopa</text>
+  <text x="402" y="680" class="member">+ ChaseStrategy</text>
+  <text x="402" y="698" class="member">+ fire_interval=2.4</text>
+  <text x="402" y="716" class="member">+ shoots FireBall</text>
+
+  <!-- Piranha -->
+  <rect x="574" y="622" width="162" height="106" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="574" y="622" width="162" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="655" y="637" text-anchor="middle" class="stereo">@register("piranha")</text>
+  <text x="655" y="654" text-anchor="middle" class="cls-name">Piranha</text>
+  <text x="584" y="680" class="member">+ AmbushStrategy</text>
+  <text x="584" y="698" class="member">+ can_be_stomped=F</text>
+  <text x="584" y="716" class="member">+ timer_offset</text>
+
+  <!-- HammerBro -->
+  <rect x="750" y="622" width="166" height="106" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="750" y="622" width="166" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="833" y="637" text-anchor="middle" class="stereo">@register("hammer_bro")</text>
+  <text x="833" y="654" text-anchor="middle" class="cls-name">HammerBro</text>
+  <text x="760" y="680" class="member">+ HammerBroStrategy</text>
+  <text x="760" y="698" class="member">+ throws hammers</text>
+  <text x="760" y="716" class="member">+ score=500</text>
+
+  <!-- BowserEntity (boss.py) -->
+  <rect x="928" y="622" width="168" height="264" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+  <rect x="928" y="622" width="168" height="44" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+  <text x="1012" y="638" text-anchor="middle" class="stereo">@register("bowser")</text>
+  <text x="1012" y="656" text-anchor="middle" class="cls-name">BowserEntity</text>
+  <text x="938" y="684" class="member">(boss.py)</text>
+  <text x="938" y="704" class="member">+ hp=5, max_freezes=2</text>
+  <text x="938" y="724" class="member">+ enrage_ratio=0.30</text>
+  <text x="938" y="744" class="member">+ BossPhaseStrategy</text>
+  <text x="938" y="764" class="member">+ is_enraged() : bool</text>
+  <text x="938" y="784" class="member">+ drop_into_lava()</text>
+  <text x="938" y="804" class="member">+ boss_barrage /</text>
+  <text x="938" y="822" class="member">  shockwave</text>
+  <text x="938" y="844" class="note-body">Spawned via</text>
+  <text x="938" y="862" class="note-body">create_enemy("bowser")</text>
+
+  <!-- Right Half Bottom: Item Product Hierarchy -->
+  <rect x="1140" y="370" width="750" height="535" rx="6" fill="#FCFAFF" stroke="#7E22CE" stroke-width="1.5"/>
+  <rect x="1140" y="370" width="320" height="25" rx="4" fill="#E9D5FF" stroke="#7E22CE" stroke-width="1.2"/>
+  <text x="1152" y="387" class="pkg-label">source.core.entities.items (Item Products)</text>
+
+  <!-- ItemEntity Base Product -->
+  <rect x="1225" y="408" width="580" height="162" rx="5" fill="#FAF5FF" stroke="#7E22CE" stroke-width="2"/>
+  <rect x="1225" y="408" width="580" height="44" rx="5" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <text x="1515" y="425" text-anchor="middle" class="stereo">&lt;&lt;Product Base&gt;&gt;</text>
+  <text x="1515" y="444" text-anchor="middle" class="cls-abs">ItemEntity(Entity)</text>
+  <line x1="1225" y1="452" x2="1805" y2="452" stroke="#7E22CE" stroke-width="1.3"/>
+  <text x="1240" y="474" class="member">+ item_type: str = "item"   |   + effect: ItemEffect</text>
+  <text x="1240" y="494" class="member">+ move_speed: float   |   + has_gravity: bool   |   + bounces: bool</text>
+  <text x="1240" y="514" class="member">+ update(dt: float)   |   + on_wall_hit()   |   + on_floor_hit()</text>
+  <text x="1240" y="542" class="note-body">Each concrete item composes a concrete ItemEffect (MushroomEffect, StarEffect, etc.).</text>
+
+  <!-- 6 Concrete Items in 2 rows of 3 -->
+  <!-- Row 1 Items -->
+  <rect x="1165" y="622" width="220" height="110" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="1165" y="622" width="220" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="1275" y="637" text-anchor="middle" class="stereo">@register_item("mushroom")</text>
+  <text x="1275" y="654" text-anchor="middle" class="cls-name">Mushroom</text>
+  <text x="1177" y="682" class="member">+ MushroomEffect()</text>
+  <text x="1177" y="702" class="member">+ move_speed = 85.0</text>
+  <text x="1177" y="720" class="member">+ SMALL -&gt; BIG</text>
+
+  <rect x="1405" y="622" width="220" height="110" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="1405" y="622" width="220" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="1515" y="637" text-anchor="middle" class="stereo">@register_item("life_mushroom")</text>
+  <text x="1515" y="654" text-anchor="middle" class="cls-name">LifeMushroom</text>
+  <text x="1417" y="682" class="member">+ LifeMushroomEffect()</text>
+  <text x="1417" y="702" class="member">+ move_speed = 85.0</text>
+  <text x="1417" y="720" class="member">+ +1 Life (1-UP)</text>
+
+  <rect x="1645" y="622" width="220" height="110" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="1645" y="622" width="220" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="1755" y="637" text-anchor="middle" class="stereo">@register_item("fire_flower")</text>
+  <text x="1755" y="654" text-anchor="middle" class="cls-name">FireFlower</text>
+  <text x="1657" y="682" class="member">+ FireFlowerEffect()</text>
+  <text x="1657" y="702" class="member">+ move_speed = 0.0</text>
+  <text x="1657" y="720" class="member">+ -&gt; FIRE form</text>
+
+  <!-- Row 2 Items -->
+  <rect x="1165" y="772" width="220" height="110" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="1165" y="772" width="220" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="1275" y="787" text-anchor="middle" class="stereo">@register_item("ice_flower")</text>
+  <text x="1275" y="804" text-anchor="middle" class="cls-name">IceFlower</text>
+  <text x="1177" y="832" class="member">+ IceFlowerEffect()</text>
+  <text x="1177" y="852" class="member">+ move_speed = 0.0</text>
+  <text x="1177" y="870" class="member">+ -&gt; ICE form</text>
+
+  <rect x="1405" y="772" width="220" height="110" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="1405" y="772" width="220" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="1515" y="787" text-anchor="middle" class="stereo">@register_item("star")</text>
+  <text x="1515" y="804" text-anchor="middle" class="cls-name">Star</text>
+  <text x="1417" y="832" class="member">+ StarEffect()</text>
+  <text x="1417" y="852" class="member">+ move_speed=110, bounces</text>
+  <text x="1417" y="870" class="member">+ StarInvincibleState</text>
+
+  <rect x="1645" y="772" width="220" height="110" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.7"/>
+  <rect x="1645" y="772" width="220" height="38" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="1755" y="787" text-anchor="middle" class="stereo">@register_item("coin")</text>
+  <text x="1755" y="804" text-anchor="middle" class="cls-name">CoinItem</text>
+  <text x="1657" y="832" class="member">+ CoinEffect()</text>
+  <text x="1657" y="852" class="member">+ has_gravity = False</text>
+  <text x="1657" y="870" class="member">+ 100 coins -&gt; 1-UP</text>
+
+  <!-- Bottom Notes -->
+  <rect x="30" y="925" width="1860" height="132" rx="6" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+  <text x="52" y="950" class="note-title">How Registry Factory Works at Runtime &amp; Satisfies Open-Closed Principle (OCP)</text>
+  <text x="52" y="974" class="note-body">1. Import-Time Registration: Importing source.core.entities.{enemy,boss,items} (triggered at top of session.py) executes @register_enemy / @register_item decorators, populating _ENEMY_REGISTRY and _ITEM_REGISTRY.</text>
+  <text x="52" y="996" class="note-body">2. Decoupled Spawning: GameSession._populate_level_entities(), GameSession.load_from_save(), and MarioRuleEngine.resolve_block_bump() call create_enemy(type_key, pos, **kwargs) and create_item(type_key, pos) without</text>
+  <text x="52" y="1016" class="note-body">   knowing concrete subclasses (zero if/elif chains or isinstance branching). Adding a new enemy/item only requires defining a new subclass with @register_enemy/@register_item without modifying callers.</text>
+  <text x="52" y="1038" class="note-body">3. Note on AI &amp; Effects: Concrete products further compose GoF Strategy objects (EnemyEntity.strategy: IAIStrategy; ItemEntity.effect: ItemEffect) verified in source/core/ai/strategies.py and items.py.</text>
+
+  <!-- Connectors -->
+  <!-- JsonLevelLoader ..> GameSession -->
+  <path d="M 392 214 L 456 214" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="396" y="186" width="56" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="424" y="200" text-anchor="middle" class="rel-label">LevelData</text>
+
+  <!-- GameSession ..> Registry -->
+  <path d="M 580 282 L 580 318 L 1008 318" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowBlue)"/>
+  <rect x="652" y="302" width="232" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="768" y="316" text-anchor="middle" class="rel-label" fill="#0369A1">create_enemy() / create_item()</text>
+
+  <!-- MarioRuleEngine ..> Registry -->
+  <path d="M 934 214 L 1008 214" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowBlue)"/>
+  <rect x="932" y="182" width="76" height="19" rx="3" fill="#FFFFFF"/>
+  <text x="970" y="196" text-anchor="middle" class="rel-label" fill="#0369A1">create_item()</text>
+
+  <!-- Registry ..> EnemyEntity -->
+  <path d="M 1180 332 L 1180 356 L 570 356 L 570 408" fill="none" stroke="#15803D" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="752" y="345" width="188" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="846" y="359" text-anchor="middle" class="rel-label" fill="#166534">&lt;&lt;creates&gt;&gt; EnemyEntity</text>
+
+  <!-- Registry ..> ItemEntity -->
+  <path d="M 1515 332 L 1515 408" fill="none" stroke="#15803D" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="1426" y="346" width="178" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="1515" y="360" text-anchor="middle" class="rel-label" fill="#166534">&lt;&lt;creates&gt;&gt; ItemEntity</text>
+
+  <!-- EnemyEntity Inheritance Bus -->
+  <line x1="570" y1="600" x2="570" y2="580" stroke="#334155" stroke-width="2" marker-end="url(#inherit)"/>
+  <line x1="122" y1="600" x2="1012" y2="600" stroke="#334155" stroke-width="2"/>
+  <line x1="122" y1="600" x2="122" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="294" y1="600" x2="294" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="476" y1="600" x2="476" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="655" y1="600" x2="655" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="833" y1="600" x2="833" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="1012" y1="600" x2="1012" y2="622" stroke="#334155" stroke-width="2"/>
+  <!-- FlyKoopa extends Koopa -->
+  <line x1="294" y1="772" x2="294" y2="728" stroke="#334155" stroke-width="2" marker-end="url(#inherit)"/>
+
+  <!-- ItemEntity Inheritance Bus -->
+  <line x1="1515" y1="596" x2="1515" y2="570" stroke="#334155" stroke-width="2" marker-end="url(#inherit)"/>
+  <line x1="1275" y1="596" x2="1755" y2="596" stroke="#334155" stroke-width="2"/>
+  <line x1="1275" y1="596" x2="1275" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="1515" y1="596" x2="1515" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="1755" y1="596" x2="1755" y2="622" stroke="#334155" stroke-width="2"/>
+  <!-- Drops to Row 2 Items via clean vertical gutters -->
+  <path d="M 1165 596 L 1152 596 L 1152 828 L 1165 828" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="1275" y1="596" x2="1152" y2="596" stroke="#334155" stroke-width="2"/>
+  <path d="M 1395 596 L 1395 828 L 1405 828" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M 1635 596 L 1635 828 L 1645 828" fill="none" stroke="#334155" stroke-width="2"/>
+</svg>

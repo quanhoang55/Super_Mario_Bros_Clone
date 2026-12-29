@@ -7,9 +7,7 @@ import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-DEFAULT_SETTINGS_PATH = (
-    Path(__file__).resolve().parents[2] / "resources" / "data" / "settings.json"
-)
+DEFAULT_SETTINGS_PATH = Path(__file__).resolve().parents[2] / "resources" / "data" / "settings.json"
 
 
 @dataclass(slots=True)

@@ -1,0 +1,136 @@
+@startuml pattern_01_state
+title Pattern 01: GoF State Pattern (Behavioral) - Mario Power-Up & Lifecycle States
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam roundcorner 6
+
+package "source.core.entities.base" <<Folder>> {
+  enum PlayerForm <<enumeration>> {
+    SMALL = "SMALL"
+    BIG = "BIG"
+    FIRE = "FIRE"
+    ICE = "ICE"
+  }
+}
+
+package "source.core.entities.player" <<Folder>> {
+  class PlayerEntity <<Context>> {
+    - _state: PlayerState
+    - _lives: int
+    - _coins: int
+    + score: int
+    + invincible_timer: float
+    + shoot_cooldown: float
+    + coyote_timer: float
+    + jump_buffer_timer: float
+    --
+    + form() : PlayerForm
+    + is_dead() : bool
+    + is_star_invincible() : bool
+    + handle_input(inp: InputState, dt: float) : None
+    + update(dt: float) : None
+    + upgrade_to(target_form: PlayerForm) : None
+    + apply_star_invincibility(duration: float | None) : None
+    + restore_state(new_state: PlayerState) : None
+    + take_hit() : bool
+    + kill_instantly() : None
+    + can_shoot_projectile() : bool
+    + can_collect_items() : bool
+    + can_break_bricks() : bool
+    + to_snapshot() : PlayerSnapshot
+    + restore_from_snapshot(snap: PlayerSnapshot) : None
+  }
+}
+
+package "source.core.entities.player_state" <<Folder>> {
+  abstract class PlayerState <<State>> {
+    + {abstract} form() : PlayerForm
+    + height() : float
+    + is_dead() : bool
+    + is_star_invincible() : bool
+    + projectile_kind() : str | None
+    + can_shoot_projectile() : bool
+    + can_collect_items() : bool
+    + can_break_bricks() : bool
+    + can_transition_to(target_form: PlayerForm) : bool
+    + handle_input(player: PlayerEntity, inp: InputState, dt: float) : None
+    + update(player: PlayerEntity, dt: float) : None
+    + {abstract} on_damage(player: PlayerEntity) : PlayerState
+  }
+
+  class SmallMarioState <<ConcreteState>> {
+    + form() : PlayerForm
+    + on_damage(player: PlayerEntity) : PlayerState
+  }
+
+  class SuperMarioState <<ConcreteState>> {
+    + form() : PlayerForm
+    + on_damage(player: PlayerEntity) : PlayerState
+  }
+
+  class FireMarioState <<ConcreteState>> {
+    + form() : PlayerForm
+    + can_shoot_projectile() : bool
+    + projectile_kind() : str | None
+    + on_damage(player: PlayerEntity) : PlayerState
+  }
+
+  class IceMarioState <<ConcreteState>> {
+    + form() : PlayerForm
+    + can_shoot_projectile() : bool
+    + projectile_kind() : str | None
+    + on_damage(player: PlayerEntity) : PlayerState
+  }
+
+  class StarInvincibleState <<ConcreteState / Decorator>> {
+    + previous_state: PlayerState
+    + timer: float
+    + form() : PlayerForm
+    + is_star_invincible() : bool
+    + can_shoot_projectile() : bool
+    + projectile_kind() : str | None
+    + can_transition_to(target_form: PlayerForm) : bool
+    + update(player: PlayerEntity, dt: float) : None
+    + on_damage(player: PlayerEntity) : PlayerState
+  }
+
+  class DeadState <<ConcreteState>> {
+    + form() : PlayerForm
+    + is_dead() : bool
+    + can_shoot_projectile() : bool
+    + can_collect_items() : bool
+    + can_break_bricks() : bool
+    + can_transition_to(target_form: PlayerForm) : bool
+    + handle_input(player: PlayerEntity, inp: InputState, dt: float) : None
+    + update(player: PlayerEntity, dt: float) : None
+    + on_damage(player: PlayerEntity) : PlayerState
+  }
+
+  class "state_for_form(form: PlayerForm)" as StateFactory <<module function>>
+}
+
+PlayerEntity *--> "1" PlayerState : - _state\ndelegates behavior
+PlayerState ..> PlayerForm : uses
+PlayerState <|-- SmallMarioState
+PlayerState <|-- SuperMarioState
+PlayerState <|-- FireMarioState
+PlayerState <|-- IceMarioState
+PlayerState <|-- StarInvincibleState
+PlayerState <|-- DeadState
+StarInvincibleState o--> "1" PlayerState : + previous_state\nrestores on expiry
+PlayerEntity ..> StateFactory : upgrade_to() / restore_from_snapshot()
+StateFactory ..> SmallMarioState : creates
+StateFactory ..> SuperMarioState : creates
+StateFactory ..> FireMarioState : creates
+StateFactory ..> IceMarioState : creates
+
+note bottom of PlayerEntity
+  Secondary GoF State in source/app/states/:
+  AppContext delegates UI screens to UIScreenState
+  (TitleMenuState, LevelSelectState, PlayingState,
+  PauseState, SettingsState, HighScoreState,
+  GameOverState, VictoryState).
+end note
+@enduml

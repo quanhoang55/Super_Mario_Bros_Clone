@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="inherit" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="14" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="16" markerHeight="11" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#0F172A" stroke="#0F172A" stroke-width="1.2"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="16" markerHeight="11" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+    </marker>
+    <marker id="aggrOrange" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="16" markerHeight="11" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#0284C7" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#C2410C" stroke-width="1.8"/>
+    </marker>
+    <style>
+      .title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 25px; font-weight: bold; fill: #0F172A; }
+      .subtitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13.5px; fill: #475569; }
+      .pkg-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #334155; }
+      .stereo { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-style: italic; fill: #334155; }
+      .cls-name { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; font-weight: bold; fill: #0F172A; }
+      .cls-abs { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; font-weight: bold; font-style: italic; fill: #4C1D95; }
+      .member { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; fill: #1E293B; }
+      .member-abs { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; font-style: italic; fill: #5B21B6; }
+      .rel-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-weight: bold; fill: #1E293B; }
+      .note-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #854D0E; }
+      .note-body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; fill: #422006; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <rect x="30" y="20" width="1860" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="54" y="51" class="title">Pattern 03 — GoF Observer Pattern (Behavioral, Cross-Layer Core &lt;-&gt; App): HUD &amp; Event Telemetry</text>
+  <text x="54" y="73" class="subtitle">Modules: source/core/rules/session.py, source/core/ports.py, source/app/views/world_views.py, source/app/pool.py, source/app/states/base.py, tests/conftest.py</text>
+  <rect x="1595" y="34" width="275" height="38" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="1732" y="58" text-anchor="middle" class="pkg-label" fill="#0369A1">Behavioral + Cross-Layer Bridge</text>
+
+  <!-- Architectural Boundary Divider -->
+  <rect x="30" y="108" width="915" height="792" rx="8" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.6" stroke-dasharray="8,4"/>
+  <text x="50" y="132" class="pkg-label" fill="#0369A1">DOMAIN LAYER (source/core) — Zero Pygame Imports (Framework-Agnostic)</text>
+
+  <rect x="975" y="108" width="915" height="792" rx="8" fill="#FFFBF5" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="8,4"/>
+  <text x="995" y="132" class="pkg-label" fill="#9A3412">PRESENTATION &amp; TEST ADAPTERS (source/app &amp; tests)</text>
+
+  <!-- Package: source.core.rules.session (Subject) -->
+  <rect x="46" y="172" width="404" height="435" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+  <rect x="46" y="172" width="235" height="25" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="58" y="189" class="pkg-label">source.core.rules.session</text>
+
+  <rect x="62" y="210" width="372" height="380" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.1"/>
+  <rect x="62" y="210" width="372" height="44" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.1"/>
+  <text x="248" y="227" text-anchor="middle" class="stereo">&lt;&lt;Subject&gt;&gt;</text>
+  <text x="248" y="246" text-anchor="middle" class="cls-name">GameSession</text>
+  <line x1="62" y1="254" x2="434" y2="254" stroke="#0284C7" stroke-width="1.3"/>
+  <text x="74" y="274" class="member">- _observers: list[IHudObserver]</text>
+  <text x="74" y="292" class="member">- _frame_events: list[str]</text>
+  <text x="74" y="310" class="member">+ player: PlayerEntity</text>
+  <text x="74" y="328" class="member">+ level: LevelData | + state: GameState</text>
+  <text x="74" y="346" class="member">+ camera: CameraWindow</text>
+  <text x="74" y="364" class="member">+ combo_multiplier: int</text>
+  <line x1="62" y1="376" x2="434" y2="376" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="74" y="396" class="member">+ observer_count() : int</text>
+  <text x="74" y="414" class="member">+ subscribe(observer: IHudObserver)</text>
+  <text x="74" y="432" class="member">+ unsubscribe(observer: IHudObserver)</text>
+  <text x="74" y="450" class="member">+ clear_observers() : None</text>
+  <text x="74" y="468" class="member">+ emit_event(event_type, payload)</text>
+  <text x="74" y="486" class="member">+ tick(dt: float) : None</text>
+  <text x="74" y="504" class="member">+ start_level(...) / load_from_save()</text>
+  <text x="74" y="522" class="member">- _notify_hud() : None</text>
+  <text x="74" y="550" class="note-body">Pushes HudSnapshot each tick() and discrete</text>
+  <text x="74" y="568" class="note-body">events (score_popup, brick_broken, etc.).</text>
+
+  <!-- Package: source.core.ports (IHudObserver & HudSnapshot) -->
+  <rect x="536" y="172" width="392" height="712" rx="6" fill="#FCFAFF" stroke="#7E22CE" stroke-width="1.5"/>
+  <rect x="536" y="172" width="185" height="25" rx="4" fill="#E9D5FF" stroke="#7E22CE" stroke-width="1.2"/>
+  <text x="548" y="189" class="pkg-label">source.core.ports</text>
+
+  <!-- IHudObserver Interface/Port -->
+  <rect x="552" y="210" width="360" height="166" rx="5" fill="#FAF5FF" stroke="#7E22CE" stroke-width="2.2"/>
+  <rect x="552" y="210" width="360" height="44" rx="5" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2.2"/>
+  <text x="732" y="227" text-anchor="middle" class="stereo">&lt;&lt;Observer Port / ABC&gt;&gt;</text>
+  <text x="732" y="246" text-anchor="middle" class="cls-abs">IHudObserver(ABC)</text>
+  <line x1="552" y1="254" x2="912" y2="254" stroke="#7E22CE" stroke-width="1.3"/>
+  <text x="564" y="278" class="member-abs">+ {abstract} on_hud_updated(</text>
+  <text x="564" y="296" class="member-abs">    snapshot: HudSnapshot) : None</text>
+  <text x="564" y="318" class="member-abs">+ {abstract} on_event(event_type: str,</text>
+  <text x="564" y="336" class="member-abs">    payload: dict[str, Any]) : None</text>
+  <text x="564" y="360" class="note-body">DIP Port decoupling Core from Pygame UI.</text>
+
+  <!-- HudSnapshot DTO -->
+  <rect x="552" y="432" width="360" height="324" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <rect x="552" y="432" width="360" height="42" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>
+  <text x="732" y="449" text-anchor="middle" class="stereo">&lt;&lt;dataclass(frozen=True, slots=True)&gt;&gt;</text>
+  <text x="732" y="467" text-anchor="middle" class="cls-name">HudSnapshot</text>
+  <line x1="552" y1="474" x2="912" y2="474" stroke="#475569" stroke-width="1.2"/>
+  <text x="564" y="496" class="member">+ score: int</text>
+  <text x="564" y="515" class="member">+ coins: int</text>
+  <text x="564" y="534" class="member">+ lives: int</text>
+  <text x="564" y="553" class="member">+ time_left: float</text>
+  <text x="564" y="572" class="member">+ level_id: str  |  + mode_id: str</text>
+  <text x="564" y="591" class="member">+ player_form: str</text>
+  <text x="564" y="610" class="member">+ game_state: str</text>
+  <text x="564" y="629" class="member">+ boss_hp: int | None = None</text>
+  <text x="564" y="648" class="member">+ boss_max_hp: int | None = None</text>
+  <text x="564" y="667" class="member">+ boss_enraged: bool = False</text>
+  <text x="564" y="686" class="member">+ combo_multiplier: int = 1</text>
+  <text x="564" y="705" class="member">+ events: tuple[str, ...] = ()</text>
+  <text x="564" y="734" class="note-body">Immutable read-only telemetry payload.</text>
+
+  <!-- Package: source.app.views (Concrete Observer + Collaborators) -->
+  <rect x="995" y="172" width="875" height="494" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+  <rect x="995" y="172" width="320" height="25" rx="4" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2"/>
+  <text x="1007" y="189" class="pkg-label">source.app.views.world_views &amp; pool</text>
+
+  <!-- HudView ConcreteObserver -->
+  <rect x="1015" y="210" width="445" height="380" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+  <rect x="1015" y="210" width="445" height="44" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+  <text x="1237" y="227" text-anchor="middle" class="stereo">&lt;&lt;ConcreteObserver&gt;&gt;</text>
+  <text x="1237" y="246" text-anchor="middle" class="cls-name">HudView(IHudObserver)</text>
+  <line x1="1015" y1="254" x2="1460" y2="254" stroke="#15803D" stroke-width="1.3"/>
+  <text x="1030" y="274" class="member">+ latest_snapshot: HudSnapshot | None</text>
+  <text x="1030" y="292" class="member">- _attached_session: GameSession | None</text>
+  <text x="1030" y="310" class="member">+ boss_bar: BossHpBar</text>
+  <text x="1030" y="328" class="member">+ score_pool: GenericPool[ScorePopUp]</text>
+  <text x="1030" y="346" class="member">+ brick_pool: GenericPool[BrickPiece]</text>
+  <text x="1030" y="364" class="member">+ spark_pool: GenericPool[FireBallEffect]</text>
+  <line x1="1015" y1="376" x2="1460" y2="376" stroke="#15803D" stroke-width="1.2"/>
+  <text x="1030" y="396" class="member">+ attach(session: GameSession) : None</text>
+  <text x="1030" y="414" class="member">+ detach() : None</text>
+  <text x="1030" y="432" class="member">+ on_hud_updated(snapshot: HudSnapshot)</text>
+  <text x="1030" y="450" class="member">+ on_event(event_type, payload) : None</text>
+  <text x="1030" y="468" class="member">+ update_particles(dt: float) : None</text>
+  <text x="1030" y="486" class="member">+ reset_pools() : None</text>
+  <text x="1030" y="504" class="member">+ render(surface, cam_x, cam_y) : None</text>
+  <text x="1030" y="532" class="note-body">Spawns pooled VFX on score_popup,</text>
+  <text x="1030" y="550" class="note-body">brick_broken, enemy_frozen, boss_damaged,</text>
+  <text x="1030" y="568" class="note-body">and ice_shell_chain events.</text>
+
+  <!-- BossHpBar -->
+  <rect x="1510" y="210" width="340" height="122" rx="5" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>
+  <rect x="1510" y="210" width="340" height="42" rx="5" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.8"/>
+  <text x="1680" y="227" text-anchor="middle" class="stereo">&lt;&lt;View Component&gt;&gt;</text>
+  <text x="1680" y="245" text-anchor="middle" class="cls-name">BossHpBar</text>
+  <text x="1524" y="276" class="member">+ render(surface, snapshot: HudSnapshot)</text>
+  <text x="1524" y="300" class="note-body">Draws King Bowser HP bar &amp; ENRAGED badge</text>
+  <text x="1524" y="318" class="note-body">whenever snapshot.boss_hp is not None.</text>
+
+  <!-- GenericPool -->
+  <rect x="1510" y="355" width="340" height="235" rx="5" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>
+  <rect x="1510" y="355" width="340" height="42" rx="5" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.8"/>
+  <text x="1680" y="372" text-anchor="middle" class="stereo">&lt;&lt;Object Pool Utility&gt;&gt;</text>
+  <text x="1680" y="390" text-anchor="middle" class="cls-name">GenericPool[T]  (pool.py)</text>
+  <line x1="1510" y1="397" x2="1850" y2="397" stroke="#C2410C" stroke-width="1.2"/>
+  <text x="1524" y="418" class="member">- _available: list[T]  |  - _active: list[T]</text>
+  <text x="1524" y="438" class="member">+ acquire() : T</text>
+  <text x="1524" y="456" class="member">+ release(item: T) : None</text>
+  <text x="1524" y="474" class="member">+ release_all() : None</text>
+  <text x="1524" y="492" class="member">+ active_items() : tuple[T, ...]</text>
+  <text x="1524" y="520" class="note-body">Recycles ScorePopUp, BrickPiece, and</text>
+  <text x="1524" y="538" class="note-body">FireBallEffect instances (warm_up=32)</text>
+  <text x="1524" y="556" class="note-body">on incoming domain events.</text>
+
+  <!-- AppContext / Bootstrap Lifecycle Box -->
+  <rect x="995" y="685" width="420" height="195" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+  <rect x="995" y="685" width="265" height="25" rx="4" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2"/>
+  <text x="1007" y="702" class="pkg-label">source.app.bootstrap &amp; states</text>
+
+  <rect x="1015" y="724" width="380" height="140" rx="5" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>
+  <rect x="1015" y="724" width="380" height="40" rx="5" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.8"/>
+  <text x="1205" y="740" text-anchor="middle" class="stereo">&lt;&lt;Composition Root &amp; UI Context&gt;&gt;</text>
+  <text x="1205" y="758" text-anchor="middle" class="cls-name">create_app() / AppContext</text>
+  <text x="1028" y="786" class="member">+ try_load_slot(slot): reset_pools() + attach()</text>
+  <text x="1028" y="806" class="member">+ PlayingState.update(): session.tick(dt);</text>
+  <text x="1028" y="824" class="member">  hud_view.update_particles(dt)</text>
+  <text x="1028" y="846" class="note-body">Wires HudView observer into GameSession.</text>
+
+  <!-- Test SpyHudObserver Box -->
+  <rect x="1440" y="685" width="430" height="195" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <rect x="1440" y="685" width="165" height="25" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2"/>
+  <text x="1452" y="702" class="pkg-label">tests.conftest</text>
+
+  <rect x="1460" y="724" width="390" height="140" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="1460" y="724" width="390" height="40" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+  <text x="1655" y="740" text-anchor="middle" class="stereo">&lt;&lt;ConcreteObserver (Headless Test Spy)&gt;&gt;</text>
+  <text x="1655" y="758" text-anchor="middle" class="cls-name">SpyHudObserver(IHudObserver)</text>
+  <text x="1474" y="786" class="member">+ snapshots: list[HudSnapshot]</text>
+  <text x="1474" y="804" class="member">+ events: list[tuple[str, dict[str, Any]]]</text>
+  <text x="1474" y="824" class="member">+ on_hud_updated() / + on_event()</text>
+  <text x="1474" y="846" class="note-body">Enables headless pytest verification without Pygame.</text>
+
+  <!-- Bottom Summary Banner -->
+  <rect x="30" y="920" width="1860" height="136" rx="6" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+  <text x="52" y="946" class="note-title">Cross-Layer Communication &amp; Dependency Inversion (Core &lt;- App)</text>
+  <text x="52" y="970" class="note-body">1. Dependency Rule Preserved: GameSession (Core) depends ONLY on IHudObserver and HudSnapshot defined inside source/core/ports.py — zero imports from source/app or pygame.</text>
+  <text x="52" y="992" class="note-body">2. Push Flow per Tick: PlayingState.update() calls session.tick(dt) -&gt; GameSession emits events (score_popup, brick_broken, enemy_frozen, boss_damaged, checkpoint_reached, victory) and calls _notify_hud().</text>
+  <text x="52" y="1014" class="note-body">3. Lifecycle Safety: HudView.attach(session) safely unsubscribes from any prior session before subscribing; HudView.detach() cleanly unsubscribes (verified by test_observer_unsubscribe_on_despawn.py).</text>
+  <text x="52" y="1036" class="note-body">4. Extensibility: Adding new HUD panels, telemetry loggers, or SpyHudObserver test doubles requires only implementing IHudObserver without modifying GameSession.</text>
+
+  <!-- Connectors (orthogonal, zero overlap) -->
+  <!-- GameSession o--> IHudObserver -->
+  <path d="M 434 276 L 552 276" fill="none" stroke="#0284C7" stroke-width="2" marker-start="url(#aggr)" marker-end="url(#arrowBlue)"/>
+  <rect x="454" y="248" width="84" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="496" y="262" text-anchor="middle" class="rel-label" fill="#0369A1">- _observers *</text>
+
+  <!-- GameSession ..> HudSnapshot -->
+  <path d="M 434 494 L 552 494" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="462" y="468" width="66" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="495" y="482" text-anchor="middle" class="rel-label">pushes</text>
+
+  <!-- IHudObserver ..> HudSnapshot -->
+  <path d="M 732 376 L 732 432" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="688" y="392" width="88" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="732" y="406" text-anchor="middle" class="rel-label">&lt;&lt;uses&gt;&gt;</text>
+
+  <!-- HudView ..|> IHudObserver (Realization) -->
+  <path d="M 1015 276 L 912 276" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#inherit)"/>
+  <rect x="922" y="248" width="84" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="964" y="262" text-anchor="middle" class="rel-label">implements</text>
+
+  <!-- SpyHudObserver ..|> IHudObserver (Realization routed below HudView and across to bottom of IHudObserver) -->
+  <path d="M 1655 724 L 1655 674 L 948 674 L 948 332 L 912 332" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#inherit)"/>
+
+  <!-- HudView o--> GameSession (_attached_session) routed cleanly above all package tabs -->
+  <path d="M 1237 210 L 1237 152 L 248 152 L 248 210" fill="none" stroke="#C2410C" stroke-width="1.9" marker-start="url(#aggrOrange)" marker-end="url(#arrowOrange)"/>
+  <rect x="615" y="140" width="256" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="743" y="154" text-anchor="middle" class="rel-label" fill="#9A3412">- _attached_session : 0..1 (attach / detach)</text>
+
+  <!-- HudView *--> BossHpBar -->
+  <path d="M 1460 272 L 1510 272" fill="none" stroke="#0F172A" stroke-width="2" marker-start="url(#comp)" marker-end="url(#arrow)"/>
+
+  <!-- HudView *--> GenericPool -->
+  <path d="M 1460 448 L 1510 448" fill="none" stroke="#0F172A" stroke-width="2" marker-start="url(#comp)" marker-end="url(#arrow)"/>
+
+  <!-- AppContext ..> HudView -->
+  <path d="M 1205 724 L 1205 590" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrowOrange)"/>
+  <rect x="1142" y="622" width="126" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="1205" y="636" text-anchor="middle" class="rel-label" fill="#9A3412">attach() / reset</text>
+
+  <!-- AppContext ..> GameSession routed along bottom inside border -->
+  <path d="M 1015 796 L 248 796 L 248 590" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrowOrange)"/>
+  <rect x="312" y="784" width="150" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="387" y="798" text-anchor="middle" class="rel-label" fill="#9A3412">tick() / load_from_slot()</text>
+</svg>

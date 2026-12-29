@@ -62,17 +62,14 @@ class HighScoreRepository:
         for mode_id, entries in raw.items():
             if isinstance(entries, list):
                 result[str(mode_id)] = [
-                    HighScoreEntry.from_dict(item)
-                    for item in entries
-                    if isinstance(item, dict)
+                    HighScoreEntry.from_dict(item) for item in entries if isinstance(item, dict)
                 ]
         return result
 
     def _write_all(self, data: dict[str, list[HighScoreEntry]]) -> None:
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
         serializable = {
-            mode_id: [asdict(entry) for entry in entries]
-            for mode_id, entries in data.items()
+            mode_id: [asdict(entry) for entry in entries] for mode_id, entries in data.items()
         }
         tmp = self.file_path.with_suffix(".json.tmp")
         with tmp.open("w", encoding="utf-8") as fh:
@@ -84,9 +81,7 @@ class HighScoreRepository:
     def get_top_scores(self, mode_id: str) -> list[HighScoreEntry]:
         data = self._read_all()
         entries = data.get(mode_id, [])
-        return sorted(entries, key=lambda e: (-e.score, e.clear_time))[
-            : self.MAX_ENTRIES_PER_MODE
-        ]
+        return sorted(entries, key=lambda e: (-e.score, e.clear_time))[: self.MAX_ENTRIES_PER_MODE]
 
     def record_score(
         self,

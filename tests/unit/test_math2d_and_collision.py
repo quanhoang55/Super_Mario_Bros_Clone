@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from source.core.entities.player import PlayerEntity
 from source.core.level import TileMap, TileType
 from source.core.math2d import AABB, Vector2D, swept_intersects

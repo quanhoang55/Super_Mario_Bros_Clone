@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="inherit" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="14" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="16" markerHeight="11" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#0F172A" stroke="#0F172A" stroke-width="1.2"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="16" markerHeight="11" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#B45309" stroke-width="1.8"/>
+    </marker>
+    <style>
+      .title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 26px; font-weight: bold; fill: #0F172A; }
+      .subtitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 14px; fill: #475569; }
+      .pkg-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #334155; }
+      .stereo { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; font-style: italic; fill: #334155; }
+      .cls-name { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; font-weight: bold; fill: #0F172A; }
+      .cls-abs { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; font-weight: bold; font-style: italic; fill: #4C1D95; }
+      .member { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; fill: #1E293B; }
+      .member-abs { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; font-style: italic; fill: #5B21B6; }
+      .rel-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #1E293B; }
+      .note-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #854D0E; }
+      .note-body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; fill: #422006; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="20" width="1860" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="54" y="52" class="title">Pattern 01 — GoF State Pattern (Behavioral): Mario Form &amp; Lifecycle States</text>
+  <text x="54" y="74" class="subtitle">Modules: source/core/entities/player.py, source/core/entities/player_state.py, source/core/entities/base.py  |  Layer: Core Domain (source/core)</text>
+  <rect x="1635" y="34" width="232" height="38" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="1751" y="58" text-anchor="middle" class="pkg-label" fill="#0369A1">Behavioral Pattern (UML 2.5)</text>
+
+  <!-- Package: source.core.entities.base -->
+  <rect x="30" y="108" width="445" height="185" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <rect x="30" y="108" width="245" height="26" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="42" y="126" class="pkg-label">source.core.entities.base</text>
+
+  <!-- PlayerForm Enum -->
+  <rect x="65" y="150" width="375" height="126" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <rect x="65" y="150" width="375" height="44" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>
+  <text x="252" y="167" text-anchor="middle" class="stereo">&lt;&lt;enumeration&gt;&gt;</text>
+  <text x="252" y="186" text-anchor="middle" class="cls-name">PlayerForm(StrEnum)</text>
+  <text x="80" y="213" class="member">+ SMALL = "SMALL"</text>
+  <text x="80" y="231" class="member">+ BIG = "BIG"</text>
+  <text x="80" y="249" class="member">+ FIRE = "FIRE"</text>
+  <text x="80" y="267" class="member">+ ICE = "ICE"</text>
+
+  <!-- Package: source.core.entities.player -->
+  <rect x="30" y="315" width="445" height="590" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+  <rect x="30" y="315" width="260" height="26" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="42" y="333" class="pkg-label">source.core.entities.player</text>
+
+  <!-- PlayerEntity Context -->
+  <rect x="48" y="355" width="409" height="440" rx="5" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
+  <rect x="48" y="355" width="409" height="46" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <text x="252" y="373" text-anchor="middle" class="stereo">&lt;&lt;Context&gt;&gt;</text>
+  <text x="252" y="393" text-anchor="middle" class="cls-name">PlayerEntity(CharacterEntity)</text>
+  <line x1="48" y1="401" x2="457" y2="401" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="62" y="421" class="member">- _state: PlayerState</text>
+  <text x="62" y="439" class="member">- _lives: int = 3</text>
+  <text x="62" y="457" class="member">- _coins: int = 0</text>
+  <text x="62" y="475" class="member">+ score: int = 0</text>
+  <text x="62" y="493" class="member">+ invincible_timer: float</text>
+  <text x="62" y="511" class="member">+ shoot_cooldown: float</text>
+  <text x="62" y="529" class="member">+ coyote_timer: float / jump_buffer_timer: float</text>
+  <line x1="48" y1="541" x2="457" y2="541" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="62" y="561" class="member">+ form() : PlayerForm</text>
+  <text x="62" y="579" class="member">+ is_dead() : bool / is_star_invincible() : bool</text>
+  <text x="62" y="597" class="member">+ handle_input(inp: InputState, dt: float) : None</text>
+  <text x="62" y="615" class="member">+ update(dt: float) : None</text>
+  <text x="62" y="633" class="member">+ upgrade_to(target_form: PlayerForm) : None</text>
+  <text x="62" y="651" class="member">+ apply_star_invincibility(duration: float|None)</text>
+  <text x="62" y="669" class="member">+ restore_state(new_state: PlayerState) : None</text>
+  <text x="62" y="687" class="member">+ take_hit() : bool</text>
+  <text x="62" y="705" class="member">+ kill_instantly() : None</text>
+  <text x="62" y="723" class="member">+ can_shoot_projectile() : bool</text>
+  <text x="62" y="741" class="member">+ can_collect_items() : bool / can_break_bricks()</text>
+  <text x="62" y="759" class="member">+ to_snapshot() : PlayerSnapshot</text>
+  <text x="62" y="777" class="member">+ restore_from_snapshot(snap: PlayerSnapshot)</text>
+
+  <!-- State Factory helper pill inside player/state flow -->
+  <rect x="48" y="815" width="409" height="72" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
+  <text x="252" y="837" text-anchor="middle" class="stereo">&lt;&lt;module helper factory&gt;&gt;</text>
+  <text x="252" y="857" text-anchor="middle" class="cls-name">state_for_form(form: PlayerForm)</text>
+  <text x="252" y="876" text-anchor="middle" class="member">Returns Small/Super/Fire/IceMarioState</text>
+
+  <!-- Package: source.core.entities.player_state -->
+  <rect x="520" y="108" width="1370" height="797" rx="6" fill="#FCFAFF" stroke="#7E22CE" stroke-width="1.5"/>
+  <rect x="520" y="108" width="295" height="26" rx="4" fill="#E9D5FF" stroke="#7E22CE" stroke-width="1.2"/>
+  <text x="532" y="126" class="pkg-label">source.core.entities.player_state</text>
+
+  <!-- Abstract PlayerState -->
+  <rect x="860" y="150" width="560" height="286" rx="5" fill="#FAF5FF" stroke="#7E22CE" stroke-width="2.2"/>
+  <rect x="860" y="150" width="560" height="46" rx="5" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2.2"/>
+  <text x="1140" y="168" text-anchor="middle" class="stereo">&lt;&lt;abstract State&gt;&gt;</text>
+  <text x="1140" y="188" text-anchor="middle" class="cls-abs">PlayerState(ABC)</text>
+  <line x1="860" y1="196" x2="1420" y2="196" stroke="#7E22CE" stroke-width="1.4"/>
+  <text x="876" y="218" class="member-abs">+ {abstract} form() : PlayerForm</text>
+  <text x="876" y="236" class="member">+ height() : float   (32.0 if SMALL else 48.0)</text>
+  <text x="876" y="254" class="member">+ is_dead() : bool = False / is_star_invincible() : bool = False</text>
+  <text x="876" y="272" class="member">+ projectile_kind() : str | None = None</text>
+  <text x="876" y="290" class="member">+ can_shoot_projectile() : bool = False</text>
+  <text x="876" y="308" class="member">+ can_collect_items() : bool = True</text>
+  <text x="876" y="326" class="member">+ can_break_bricks() : bool   (form != SMALL)</text>
+  <text x="876" y="344" class="member">+ can_transition_to(target_form: PlayerForm) : bool</text>
+  <text x="876" y="362" class="member">+ handle_input(player: PlayerEntity, inp: InputState, dt: float)</text>
+  <text x="876" y="380" class="member">+ update(player: PlayerEntity, dt: float) : None</text>
+  <text x="876" y="398" class="member-abs">+ {abstract} on_damage(player: PlayerEntity) : PlayerState</text>
+  <text x="876" y="422" class="note-body">Guard invariant: SMALL cannot jump directly to FIRE or ICE without BIG.</text>
+
+  <!-- Concrete States Row 1 (4 power-up forms) -->
+  <!-- SmallMarioState -->
+  <rect x="545" y="510" width="265" height="122" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="545" y="510" width="265" height="42" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+  <text x="677" y="527" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+  <text x="677" y="545" text-anchor="middle" class="cls-name">SmallMarioState</text>
+  <text x="558" y="572" class="member">+ form() -&gt; SMALL (32px)</text>
+  <text x="558" y="592" class="member">+ on_damage(player):</text>
+  <text x="558" y="610" class="member">   -&gt; DeadState()</text>
+
+  <!-- SuperMarioState -->
+  <rect x="830" y="510" width="265" height="122" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="830" y="510" width="265" height="42" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+  <text x="962" y="527" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+  <text x="962" y="545" text-anchor="middle" class="cls-name">SuperMarioState</text>
+  <text x="843" y="572" class="member">+ form() -&gt; BIG (48px)</text>
+  <text x="843" y="592" class="member">+ on_damage(player):</text>
+  <text x="843" y="610" class="member">   -&gt; SmallMarioState()</text>
+
+  <!-- FireMarioState -->
+  <rect x="1115" y="510" width="275" height="138" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="1115" y="510" width="275" height="42" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+  <text x="1252" y="527" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+  <text x="1252" y="545" text-anchor="middle" class="cls-name">FireMarioState</text>
+  <text x="1128" y="572" class="member">+ form() -&gt; FIRE (48px)</text>
+  <text x="1128" y="590" class="member">+ can_shoot_projectile()=True</text>
+  <text x="1128" y="608" class="member">+ projectile_kind()="fireball"</text>
+  <text x="1128" y="626" class="member">+ on_damage() -&gt; SuperMarioState</text>
+
+  <!-- IceMarioState -->
+  <rect x="1410" y="510" width="275" height="138" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="1410" y="510" width="275" height="42" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+  <text x="1547" y="527" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+  <text x="1547" y="545" text-anchor="middle" class="cls-name">IceMarioState</text>
+  <text x="1423" y="572" class="member">+ form() -&gt; ICE (48px)</text>
+  <text x="1423" y="590" class="member">+ can_shoot_projectile()=True</text>
+  <text x="1423" y="608" class="member">+ projectile_kind()="iceball"</text>
+  <text x="1423" y="626" class="member">+ on_damage() -&gt; SuperMarioState</text>
+
+  <!-- Row 2: StarInvincibleState & DeadState -->
+  <!-- StarInvincibleState -->
+  <rect x="610" y="688" width="545" height="190" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <rect x="610" y="688" width="545" height="42" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="882" y="705" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState / Wrapper&gt;&gt;</text>
+  <text x="882" y="723" text-anchor="middle" class="cls-name">StarInvincibleState</text>
+  <line x1="610" y1="730" x2="1155" y2="730" stroke="#B45309" stroke-width="1.2"/>
+  <text x="625" y="750" class="member">+ previous_state: PlayerState   (wrapped underlying form)</text>
+  <text x="625" y="768" class="member">+ timer: float = 10.0</text>
+  <line x1="610" y1="778" x2="1155" y2="778" stroke="#B45309" stroke-width="1.0"/>
+  <text x="625" y="797" class="member">+ form() -&gt; previous_state.form   |   + is_star_invincible() = True</text>
+  <text x="625" y="815" class="member">+ can_shoot_projectile() / projectile_kind() -&gt; delegates previous_state</text>
+  <text x="625" y="833" class="member">+ update(player, dt): decrements timer; restores previous_state if &lt;= 0</text>
+  <text x="625" y="851" class="member">+ on_damage(player) -&gt; self   (invincible; ignores damage)</text>
+
+  <!-- DeadState -->
+  <rect x="1220" y="688" width="590" height="190" rx="5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+  <rect x="1220" y="688" width="590" height="42" rx="5" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.8"/>
+  <text x="1515" y="705" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState (Terminal)&gt;&gt;</text>
+  <text x="1515" y="723" text-anchor="middle" class="cls-name">DeadState</text>
+  <line x1="1220" y1="730" x2="1810" y2="730" stroke="#B91C1C" stroke-width="1.2"/>
+  <text x="1236" y="752" class="member">+ form() -&gt; SMALL   |   + is_dead() = True</text>
+  <text x="1236" y="772" class="member">+ can_shoot_projectile() = False   |   + can_collect_items() = False</text>
+  <text x="1236" y="792" class="member">+ can_break_bricks() = False       |   + can_transition_to() = False</text>
+  <text x="1236" y="812" class="member">+ handle_input(): sets vx = 0.0 (blocks all player control)</text>
+  <text x="1236" y="832" class="member">+ update(): no-op   |   + on_damage() -&gt; self</text>
+
+  <!-- Bottom Notes -->
+  <!-- Transition Flow Note -->
+  <rect x="30" y="920" width="910" height="136" rx="6" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+  <text x="50" y="945" class="note-title">Power-Up &amp; Damage State Transitions (enforced by PlayerEntity + PlayerState)</text>
+  <text x="50" y="968" class="note-body">1. Upgrade Path: SmallMarioState --(Mushroom / Flower)--&gt; SuperMarioState --(Fire/Ice Flower)--&gt; FireMarioState | IceMarioState</text>
+  <text x="50" y="990" class="note-body">2. Damage Path: Fire/Ice --on_damage()--&gt; SuperMarioState --on_damage()--&gt; SmallMarioState --on_damage()--&gt; DeadState</text>
+  <text x="50" y="1012" class="note-body">3. Star Overlay: Any non-dead state --apply_star_invincibility()--&gt; StarInvincibleState(previous_state) --(timer &lt;= 0)--&gt; previous_state</text>
+  <text x="50" y="1034" class="note-body">4. Height Invariant: _apply_height_change() keeps player feet anchored (y adjusts by -(new_height - old_height) between 32px and 48px).</text>
+
+  <!-- Secondary UI State Note -->
+  <rect x="965" y="920" width="925" height="136" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+  <text x="985" y="945" class="note-title" fill="#9A3412">Secondary GoF State in Presentation Layer (source/app/states/)</text>
+  <text x="985" y="968" class="note-body">• Context: AppContext (active_state: UIScreenState | None, set_state(new_state)) calling on_exit() / on_enter().</text>
+  <text x="985" y="990" class="note-body">• Abstract State: UIScreenState(ABC) declaring handle_event(ctx, event), update(ctx, dt), render(ctx, surface).</text>
+  <text x="985" y="1012" class="note-body">• 8 Concrete States: TitleMenuState, LevelSelectState, PlayingState, PauseState, SettingsState, HighScoreState,</text>
+  <text x="985" y="1034" class="note-body">  GameOverState, VictoryState — clean separation between Domain States (Core) and Screen States (App).</text>
+
+  <!-- Connectors (orthogonal, zero overlap) -->
+  <!-- PlayerEntity Composition -> PlayerState -->
+  <path d="M 457 420 L 500 420 L 500 280 L 860 280" fill="none" stroke="#0F172A" stroke-width="2" marker-start="url(#comp)" marker-end="url(#arrow)"/>
+  <rect x="528" y="256" width="218" height="22" rx="3" fill="#FFFFFF"/>
+  <text x="534" y="271" class="rel-label">- _state : 1 (delegates runtime behavior)</text>
+
+  <!-- PlayerState ..> PlayerForm -->
+  <path d="M 860 212 L 440 212" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="550" y="190" width="132" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="556" y="204" class="rel-label">&lt;&lt;uses&gt;&gt; form</text>
+
+  <!-- PlayerEntity ..> state_for_form -->
+  <path d="M 252 795 L 252 815" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+  <!-- Inheritance bus from PlayerState (bottom x=1140, y=436) -->
+  <!-- Bus trunk down to y=474 -->
+  <line x1="1140" y1="474" x2="1140" y2="436" stroke="#334155" stroke-width="2" marker-end="url(#inherit)"/>
+  <!-- Horizontal bus line spanning all 6 subclasses -->
+  <line x1="677" y1="474" x2="1775" y2="474" stroke="#334155" stroke-width="2"/>
+  <!-- Drops to Row 1 -->
+  <line x1="677" y1="474" x2="677" y2="510" stroke="#334155" stroke-width="2"/>
+  <line x1="962" y1="474" x2="962" y2="510" stroke="#334155" stroke-width="2"/>
+  <line x1="1252" y1="474" x2="1252" y2="510" stroke="#334155" stroke-width="2"/>
+  <line x1="1547" y1="474" x2="1547" y2="510" stroke="#334155" stroke-width="2"/>
+  <!-- Drop to StarInvincibleState via left gutter x=533 -->
+  <path d="M 677 474 L 533 474 L 533 780 L 610 780" fill="none" stroke="#334155" stroke-width="2"/>
+  <!-- Drop to DeadState via right gutter x=1775 -->
+  <path d="M 1775 474 L 1775 688" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <!-- StarInvincibleState Aggregation -> PlayerState routed cleanly below DeadState -->
+  <path d="M 1110 878 L 1110 894 L 1852 894 L 1852 280 L 1420 280" fill="none" stroke="#B45309" stroke-width="2" marker-start="url(#aggr)" marker-end="url(#arrowAmber)"/>
+  <rect x="1505" y="258" width="235" height="22" rx="3" fill="#FFFFFF"/>
+  <text x="1512" y="273" class="rel-label" fill="#92400E">+ previous_state : 1 (wraps &amp; restores)</text>
+</svg>

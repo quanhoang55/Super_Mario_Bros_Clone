@@ -137,9 +137,7 @@ class AppContext:
         x = (surface.get_width() - box_w) // 2
         y = surface.get_height() - box_h - 18
         pygame.draw.rect(surface, (180, 42, 42), (x, y, box_w, box_h), border_radius=6)
-        pygame.draw.rect(
-            surface, (255, 210, 120), (x, y, box_w, box_h), 2, border_radius=6
-        )
+        pygame.draw.rect(surface, (255, 210, 120), (x, y, box_w, box_h), 2, border_radius=6)
         surface.blit(txt, (x + pad, y + pad // 2))
 
     def try_save_slot(self, slot: int = 1) -> bool:
@@ -155,9 +153,7 @@ class AppContext:
         try:
             self.hud_view.reset_pools()
             self.session.load_from_slot(slot)
-            self.session.player_label = (
-                self.current_username if not self.is_guest else "GUEST"
-            )
+            self.session.player_label = self.current_username if not self.is_guest else "GUEST"
             self.hud_view.attach(self.session)
             self.show_toast(f"Loaded slot {slot}")
             return True

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from collections import deque
 from pathlib import Path
 
@@ -10,6 +11,28 @@ import pygame
 
 DEFAULT_GRAPHICS_DIR = Path(__file__).resolve().parents[3] / "resources" / "graphics"
 _LOGGER = logging.getLogger(__name__)
+
+VIETNAM_FLAG_RED = (218, 37, 29)  # #DA251D
+VIETNAM_FLAG_YELLOW = (255, 255, 0)  # #FFFF00
+
+
+def build_procedural_vietnam_flag(width: int = 34, height: int = 22) -> pygame.Surface:
+    """Render a crisp procedural Vietnam flag (#DA251D + centered #FFFF00 5-pointed star)."""
+    w = max(1, width)
+    h = max(1, height)
+    surf = pygame.Surface((w, h), pygame.SRCALPHA)
+    surf.fill(VIETNAM_FLAG_RED)
+    cx = w / 2.0
+    cy = h / 2.0
+    outer_r = min(w, h) * 0.34
+    inner_r = outer_r * 0.381966
+    points: list[tuple[float, float]] = []
+    for idx in range(10):
+        angle = -math.pi / 2.0 + idx * (math.pi / 5.0)
+        radius = outer_r if idx % 2 == 0 else inner_r
+        points.append((cx + math.cos(angle) * radius, cy + math.sin(angle) * radius))
+    pygame.draw.polygon(surf, VIETNAM_FLAG_YELLOW, points)
+    return surf
 
 _MARIO_ROW_Y: dict[str, int] = {
     "SMALL": 0,
@@ -79,9 +102,7 @@ def _swap_palette(
     return out
 
 
-def _flood_clear_bg(
-    surface: pygame.Surface, bg_rgb: tuple[int, int, int]
-) -> pygame.Surface:
+def _flood_clear_bg(surface: pygame.Surface, bg_rgb: tuple[int, int, int]) -> pygame.Surface:
     """Clear outer background pixels connected to edges while keeping interior fill."""
     out = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
     out.blit(surface, (0, 0))
@@ -115,9 +136,7 @@ class SpriteLibrary:
         self._cache: dict[str, pygame.Surface] = {}
         self._sheets: dict[str, pygame.Surface | None] = {}
         self._tile_bg_rgb: tuple[int, int, int] = (156, 74, 0)
-        self._ice_palette_map: list[
-            tuple[tuple[int, int, int], tuple[int, int, int]]
-        ] = [
+        self._ice_palette_map: list[tuple[tuple[int, int, int], tuple[int, int, int]]] = [
             ((181, 49, 33), (36, 128, 224)),
             ((247, 214, 164), (205, 246, 255)),
             ((230, 156, 33), (245, 198, 138)),
@@ -146,9 +165,7 @@ class SpriteLibrary:
             loaded = pygame.image.load(str(path))
             if colorkey is not None:
                 surf = pygame.Surface(loaded.get_size(), pygame.SRCALPHA)
-                loaded_ck = (
-                    loaded.convert() if pygame.display.get_surface() else loaded.copy()
-                )
+                loaded_ck = loaded.convert() if pygame.display.get_surface() else loaded.copy()
                 loaded_ck.set_colorkey(colorkey)
                 surf.blit(loaded_ck, (0, 0))
             else:
@@ -186,21 +203,12 @@ class SpriteLibrary:
             self._cache[cache_key] = surf
             return surf
 
-        if key in (
-            "goomba",
-            "koopa",
-            "fly_koopa",
-            "fire_koopa",
-            "piranha",
-            "hammer_bro",
-        ):
+        if key in ("goomba", "koopa", "fly_koopa", "fire_koopa", "piranha", "hammer_bro"):
             surf = self.get_enemy_frame(key, "PATROL", 0, "overworld", width, height)
             self._cache[cache_key] = surf
             return surf
         if key == "shell":
-            surf = self.get_enemy_frame(
-                "koopa", "SHELL_IDLE", 0, "overworld", width, height
-            )
+            surf = self.get_enemy_frame("koopa", "SHELL_IDLE", 0, "overworld", width, height)
             self._cache[cache_key] = surf
             return surf
         if key in ("bowser", "bowser_enraged"):
@@ -216,14 +224,7 @@ class SpriteLibrary:
             self._cache[cache_key] = surf
             return surf
 
-        if key in (
-            "mushroom",
-            "life_mushroom",
-            "fire_flower",
-            "ice_flower",
-            "star",
-            "coin",
-        ):
+        if key in ("mushroom", "life_mushroom", "fire_flower", "ice_flower", "star", "coin"):
             surf = self.get_item_frame(key, 0, width, height)
             self._cache[cache_key] = surf
             return surf
@@ -236,9 +237,7 @@ class SpriteLibrary:
                 self._cache[cache_key] = scaled
                 return scaled
             except (pygame.error, OSError) as exc:
-                _LOGGER.warning(
-                    "Falling back to procedural sprite for %s: %s", png_path, exc
-                )
+                _LOGGER.warning("Falling back to procedural sprite for %s: %s", png_path, exc)
 
         surf = self._generate_procedural(key, width, height)
         self._cache[cache_key] = surf
@@ -317,11 +316,7 @@ class SpriteLibrary:
         rect: tuple[int, int, int, int] | None = None
         if enemy_type == "goomba":
             gy = _THEME_GOOMBA_Y.get(theme, 0)
-            rect = (
-                (60, gy + 8, 16, 8)
-                if state_name == "DYING"
-                else (30 * f2, gy + 4, 16, 16)
-            )
+            rect = (60, gy + 8, 16, 8) if state_name == "DYING" else (30 * f2, gy + 4, 16, 16)
         elif state_name in ("SHELL_IDLE", "SHELL_SLIDING"):
             shell_x = 330 if state_name == "SHELL_IDLE" else (330 if f2 == 0 else 360)
             shell_y = 4 if enemy_type != "fire_koopa" else 34
@@ -354,9 +349,7 @@ class SpriteLibrary:
         self._cache[cache_key] = scaled
         return scaled
 
-    def get_item_frame(
-        self, item_type: str, frame: int, width: int, height: int
-    ) -> pygame.Surface:
+    def get_item_frame(self, item_type: str, frame: int, width: int, height: int) -> pygame.Surface:
         cache_key = f"item:{item_type}:{frame}:{width}x{height}"
         if cache_key in self._cache:
             return self._cache[cache_key]
@@ -457,10 +450,9 @@ class SpriteLibrary:
             return surf
 
         if tile_key == "FLAG_PENNANT":
-            io_sheet = self._get_sheet("item_objects.png")
-            if io_sheet is None:
-                return None
-            surf = self._slice(io_sheet, (128, 32, 16, 16), size, size)
+            flag_w = max(1, int(round(size * 1.0625)))
+            flag_h = max(1, int(round(size * 0.6875)))
+            surf = self.get_vietnam_flag(flag_w, flag_h)
             self._cache[cache_key] = surf
             return surf
 
@@ -532,6 +524,33 @@ class SpriteLibrary:
         self._cache[cache_key] = surf
         return surf
 
+    def get_vietnam_flag(self, width: int = 34, height: int = 22) -> pygame.Surface:
+        """Load resources/graphics/vietnam_flag.png with nearest-neighbor scaling or fallback."""
+        w = max(1, width)
+        h = max(1, height)
+        cache_key = f"vietnam_flag:{w}x{h}"
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+
+        flag_path = self.graphics_dir / "vietnam_flag.png"
+        if flag_path.exists():
+            try:
+                loaded = _safe_convert_alpha(pygame.image.load(str(flag_path)))
+                if loaded.get_size() != (w, h):
+                    surf = pygame.transform.scale(loaded, (w, h))
+                else:
+                    surf = loaded
+                self._cache[cache_key] = surf
+                return surf
+            except (pygame.error, OSError) as exc:
+                _LOGGER.warning(
+                    "Falling back to procedural Vietnam flag for %s: %s", flag_path, exc
+                )
+
+        surf = build_procedural_vietnam_flag(w, h)
+        self._cache[cache_key] = surf
+        return surf
+
     def get_scenery(self, key: str, scale: int = 2) -> pygame.Surface | None:
         cache_key = f"scenery:{key}:{scale}"
         if cache_key in self._cache:
@@ -597,21 +616,15 @@ class SpriteLibrary:
             pygame.draw.rect(surf, skin, (4, int(h * 0.25), w - 8, int(h * 0.24)))
             pygame.draw.rect(surf, (40, 25, 10), (w - 9, int(h * 0.29), 3, 4))
             pygame.draw.rect(surf, overalls, (2, int(h * 0.48), w - 4, int(h * 0.36)))
+            pygame.draw.rect(surf, (110, 60, 20), (2, int(h * 0.84), w // 2 - 3, h - int(h * 0.84)))
             pygame.draw.rect(
-                surf, (110, 60, 20), (2, int(h * 0.84), w // 2 - 3, h - int(h * 0.84))
-            )
-            pygame.draw.rect(
-                surf,
-                (110, 60, 20),
-                (w // 2 + 1, int(h * 0.84), w // 2 - 3, h - int(h * 0.84)),
+                surf, (110, 60, 20), (w // 2 + 1, int(h * 0.84), w // 2 - 3, h - int(h * 0.84))
             )
             return surf
 
         if key == "goomba":
             pygame.draw.ellipse(surf, (158, 86, 36), (1, 2, w - 2, int(h * 0.68)))
-            pygame.draw.rect(
-                surf, (235, 200, 160), (6, int(h * 0.55), w - 12, int(h * 0.3))
-            )
+            pygame.draw.rect(surf, (235, 200, 160), (6, int(h * 0.55), w - 12, int(h * 0.3)))
             pygame.draw.rect(surf, (20, 20, 20), (6, 8, 5, 6))
             pygame.draw.rect(surf, (20, 20, 20), (w - 11, 8, 5, 6))
             pygame.draw.rect(surf, (70, 35, 15), (2, h - 6, 9, 6))
@@ -653,9 +666,7 @@ class SpriteLibrary:
             pygame.draw.rect(surf, body_col, (2, 10, w - 14, h - 18))
             pygame.draw.rect(surf, (240, 210, 110), (4, h - 12, w - 18, 10))
             pygame.draw.polygon(surf, (245, 240, 200), [(6, 10), (2, 0), (12, 8)])
-            pygame.draw.polygon(
-                surf, (245, 240, 200), [(w - 14, 14), (w - 4, 10), (w - 10, 22)]
-            )
+            pygame.draw.polygon(surf, (245, 240, 200), [(w - 14, 14), (w - 4, 10), (w - 10, 22)])
             pygame.draw.rect(surf, (255, 50, 30), (6, 16, 6, 5))
             return surf
 
@@ -664,9 +675,7 @@ class SpriteLibrary:
             pygame.draw.ellipse(surf, cap, (1, 1, w - 2, int(h * 0.62)))
             pygame.draw.circle(surf, (250, 250, 250), (w // 3, int(h * 0.3)), 4)
             pygame.draw.circle(surf, (250, 250, 250), (2 * w // 3, int(h * 0.3)), 4)
-            pygame.draw.rect(
-                surf, (245, 220, 180), (6, int(h * 0.56), w - 12, int(h * 0.4))
-            )
+            pygame.draw.rect(surf, (245, 220, 180), (6, int(h * 0.56), w - 12, int(h * 0.4)))
             return surf
 
         if key in ("fire_flower", "ice_flower"):

@@ -14,7 +14,7 @@
   "fireball_speed": 340.0,
   "iceball_speed": 310.0,
   "bowser_hp": 5,
-  "bowser_enrage_ratio": 0.3,
+  "bowser_enrage_ratio": 0.30,
   "default_time_limit": 300.0,
   "scores": {
     "coin": 200,

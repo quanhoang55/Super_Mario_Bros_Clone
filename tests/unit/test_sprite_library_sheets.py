@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pygame
-
 from source.app.bootstrap import create_app
 from source.app.views.sprites import SpriteLibrary
 
@@ -41,9 +40,7 @@ def test_sprite_library_slices_all_real_sheets(tmp_path: Path) -> None:
             assert spr.get_bounding_rect().width > 0
 
         assert (
-            lib.get_enemy_frame("goomba", "DYING", 0, "castle", 32, 16)
-            .get_bounding_rect()
-            .width
+            lib.get_enemy_frame("goomba", "DYING", 0, "castle", 32, 16).get_bounding_rect().width
             > 0
         )
         assert (
@@ -80,14 +77,7 @@ def test_sprite_library_slices_all_real_sheets(tmp_path: Path) -> None:
 
         # Tiles & Title screen & Scenery
         for theme in ("overworld", "underground", "athletic", "castle"):
-            for tkey in (
-                "GROUND",
-                "BRICK",
-                "HARD_BLOCK",
-                "USED_BLOCK",
-                "QUESTION",
-                "AXE",
-            ):
+            for tkey in ("GROUND", "BRICK", "HARD_BLOCK", "USED_BLOCK", "QUESTION", "AXE"):
                 tspr = lib.get_tile_surface(tkey, theme, 1, 32)
                 assert tspr is not None and tspr.get_size() == (32, 32)
 

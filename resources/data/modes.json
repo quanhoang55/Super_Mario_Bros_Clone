@@ -3,7 +3,7 @@
     {
       "mode_id": "campaign",
       "name": "Campaign",
-      "description": "Journey across Worlds 1-1 through 1-8 to defeat King Bowser.",
+      "description": "Journey across Worlds 1-1 through 1-9 to defeat Bowser and conquer the skyward parkour.",
       "level_ids": [
         "level_1",
         "level_2",
@@ -12,7 +12,8 @@
         "level_5_boss",
         "level_6",
         "level_7",
-        "level_8_final_boss"
+        "level_8_final_boss",
+        "vietnam_level"
       ]
     },
     {

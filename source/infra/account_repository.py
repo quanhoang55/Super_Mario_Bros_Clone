@@ -19,9 +19,7 @@ from source.core.auth import (
 from source.core.exceptions import AuthenticationError
 from source.core.ports import IAccountRepository
 
-DEFAULT_USERS_PATH = (
-    Path(__file__).resolve().parents[2] / "resources" / "data" / "users.json"
-)
+DEFAULT_USERS_PATH = Path(__file__).resolve().parents[2] / "resources" / "data" / "users.json"
 
 _SCRYPT_N = 16384
 _SCRYPT_R = 8
@@ -178,9 +176,7 @@ class JsonAccountRepository(IAccountRepository):
     ) -> tuple[UserProfile, bool]:
         cleaned = username.strip()
         if not cleaned:
-            raise AuthenticationError(
-                "Cannot record score without an authenticated username."
-            )
+            raise AuthenticationError("Cannot record score without an authenticated username.")
         if not level_id:
             raise AuthenticationError("level_id cannot be empty.")
 
@@ -192,9 +188,7 @@ class JsonAccountRepository(IAccountRepository):
             raise AuthenticationError(f"Account '{cleaned}' was not found.")
 
         raw_scores = record.get("level_scores")
-        level_scores: dict[str, int] = (
-            dict(raw_scores) if isinstance(raw_scores, dict) else {}
-        )
+        level_scores: dict[str, int] = dict(raw_scores) if isinstance(raw_scores, dict) else {}
         prev_best = max(0, int(level_scores.get(level_id, 0)))
         is_new_best = clean_score > prev_best
         if is_new_best:

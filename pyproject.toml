@@ -1,32 +1,33 @@
 [project]
-name = "super-mario-bros-clone"
-version = "0.1.0"
-description = "Super Mario Bros clone built with Clean Architecture and Pygame"
-readme = "README.md"
-authors = [
-    { name = "quanhoang55", email = "quanhoang1026@gmail.com" }
-]
+name = "super-mario-bros-clean"
+version = "1.0.0"
+description = "Clean Architecture Super Mario Bros. 2D platformer in Python 3.12 and Pygame 2.6"
 requires-python = ">=3.12"
 dependencies = [
-    "pygame>=2.6.1",
+    "pygame>=2.6.0",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0.0",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
 ]
 
-[project.scripts]
-super-mario-bros-clone = "source.app.bootstrap:run"
-
-[build-system]
-requires = ["uv_build>=0.12.19,<0.14.0"]
-build-backend = "uv_build"
-
-[tool.uv.build-backend]
-module-root = "."
-module-name = "source"
-
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--import-mode=importlib"
+addopts = "-v"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["source", "tests", "main.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

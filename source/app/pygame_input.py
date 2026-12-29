@@ -37,10 +37,7 @@ class PygameInputProvider(IInputProvider):
         down = bool(keys[pygame.K_DOWN] or keys[pygame.K_s])
 
         jump_held = bool(
-            keys[pygame.K_SPACE]
-            or keys[pygame.K_z]
-            or keys[pygame.K_UP]
-            or keys[pygame.K_w]
+            keys[pygame.K_SPACE] or keys[pygame.K_z] or keys[pygame.K_UP] or keys[pygame.K_w]
         )
         run_held = bool(keys[pygame.K_LSHIFT] or keys[pygame.K_RSHIFT])
         action_held = bool(keys[pygame.K_x] or keys[pygame.K_f] or keys[pygame.K_LCTRL])

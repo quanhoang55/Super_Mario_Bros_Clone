@@ -49,9 +49,7 @@ class JsonSaveStorage(ISaveStorage):
             raw_text = target.read_text(encoding="utf-8")
             parsed = json.loads(raw_text)
         except (OSError, json.JSONDecodeError) as exc:
-            raise SaveCorruptedError(
-                f"Corrupted save file in slot {slot}: {exc}"
-            ) from exc
+            raise SaveCorruptedError(f"Corrupted save file in slot {slot}: {exc}") from exc
         return SaveGame.from_dict(parsed)
 
     def exists(self, slot: int) -> bool:

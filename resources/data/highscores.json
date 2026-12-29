@@ -2,87 +2,37 @@
   "campaign": [
     {
       "player_name": "sinh",
-      "score": 9810,
-      "mode_id": "campaign",
-      "level_id": "level_5_boss",
-      "clear_time": 18.63,
-      "medal": "NONE",
-      "enemies_defeated": 1,
-      "recorded_at": "2026-12-16T13:44:03+00:00"
-    },
-    {
-      "player_name": "quan",
-      "score": 7270,
-      "mode_id": "campaign",
-      "level_id": "level_2",
-      "clear_time": 77.95,
-      "medal": "NONE",
-      "enemies_defeated": 7,
-      "recorded_at": "2026-12-16T10:42:39+00:00"
-    },
-    {
-      "player_name": "sinh",
-      "score": 7150,
+      "score": 4000,
       "mode_id": "campaign",
       "level_id": "level_1",
-      "clear_time": 54.02,
+      "clear_time": 19.35,
       "medal": "NONE",
-      "enemies_defeated": 6,
-      "recorded_at": "2026-12-16T13:43:32+00:00"
-    },
-    {
-      "player_name": "quan",
-      "score": 6860,
-      "mode_id": "campaign",
-      "level_id": "level_1",
-      "clear_time": 53.65,
-      "medal": "NONE",
-      "enemies_defeated": 5,
-      "recorded_at": "2026-12-16T10:41:18+00:00"
+      "enemies_defeated": 4,
+      "recorded_at": "2026-12-26T08:40:09+00:00"
     }
   ],
   "boss_rush": [
     {
       "player_name": "sinh",
-      "score": 13380,
-      "mode_id": "boss_rush",
-      "level_id": "level_8_final_boss",
-      "clear_time": 31.37,
-      "medal": "NONE",
-      "enemies_defeated": 4,
-      "recorded_at": "2026-12-16T17:45:29+00:00"
-    },
-    {
-      "player_name": "sinh",
-      "score": 9810,
+      "score": 9680,
       "mode_id": "boss_rush",
       "level_id": "level_5_boss",
-      "clear_time": 18.68,
+      "clear_time": 11.68,
       "medal": "NONE",
       "enemies_defeated": 0,
-      "recorded_at": "2026-12-16T17:43:57+00:00"
+      "recorded_at": "2026-12-26T08:40:33+00:00"
     }
   ],
   "time_attack": [
     {
       "player_name": "sinh",
-      "score": 5000,
+      "score": 1140,
       "mode_id": "time_attack",
       "level_id": "level_1",
-      "clear_time": 34.42,
+      "clear_time": 15.2,
       "medal": "GOLD",
-      "enemies_defeated": 6,
-      "recorded_at": "2026-12-16T17:41:25+00:00"
-    },
-    {
-      "player_name": "sinh",
-      "score": 4410,
-      "mode_id": "time_attack",
-      "level_id": "level_3",
-      "clear_time": 43.13,
-      "medal": "SILVER",
-      "enemies_defeated": 4,
-      "recorded_at": "2026-12-16T17:42:38+00:00"
+      "enemies_defeated": 0,
+      "recorded_at": "2026-12-26T08:40:54+00:00"
     }
   ]
 }

@@ -1,0 +1,134 @@
+@startuml pattern_02_factory_registry
+title Pattern 02: GoF Factory Method / Registry Pattern (Creational) - Data-Driven Entity & Item Instantiation
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam roundcorner 6
+
+package "source.infra.level_loader" <<Folder>> {
+  class JsonLevelLoader {
+    + load_level(level_id: str) : LevelData
+    + parse_level_dict(raw: Any) : LevelData
+  }
+}
+
+package "source.core.rules" <<Folder>> {
+  class GameSession <<Client>> {
+    - _enemies: list[EnemyEntity]
+    - _items: list[ItemEntity]
+    --
+    - _populate_level_entities() : None
+    + load_from_save(save_game: SaveGame) : None
+  }
+
+  class MarioRuleEngine <<Client>> {
+    + resolve_block_bump(player, tx, ty, session) : None
+  }
+}
+
+package "source.core.entities.registry" <<Folder>> {
+  class EntityRegistry <<Factory / Registry>> {
+    - _ENEMY_REGISTRY: dict[str, EnemyFactory]
+    - _ITEM_REGISTRY: dict[str, ItemFactory]
+    --
+    + register_enemy(enemy_type: str) : Decorator
+    + register_item(item_type: str) : Decorator
+    + create_enemy(enemy_type: str, position: Vector2D, **kwargs) : EnemyEntity
+    + create_item(item_type: str, position: Vector2D, **kwargs) : ItemEntity
+    + list_registered_enemies() : tuple[str, ...]
+    + list_registered_items() : tuple[str, ...]
+  }
+}
+
+package "source.core.entities (Products)" <<Folder>> {
+  abstract class EnemyEntity <<Product>> {
+    + enemy_type: str = "enemy"
+    + strategy: IAIStrategy
+    + state: EnemyState
+    --
+    + think(player, level, dt) : None
+    + on_stomp(player, session) : int
+    + on_kick(player, direction, session) : int
+    + on_hit_by_fireball(direction, session) : int
+    + on_hit_by_ice(session) : int
+    + to_snapshot() : EnemySnapshot
+  }
+
+  class Goomba <<ConcreteProduct>> {
+    + enemy_type = "goomba"
+  }
+  class Koopa <<ConcreteProduct>> {
+    + enemy_type = "koopa"
+    + shell_speed = 340.0
+  }
+  class FlyKoopa <<ConcreteProduct>> {
+    + enemy_type = "fly_koopa"
+    + winged: bool = True
+  }
+  class FireKoopa <<ConcreteProduct>> {
+    + enemy_type = "fire_koopa"
+  }
+  class Piranha <<ConcreteProduct>> {
+    + enemy_type = "piranha"
+  }
+  class HammerBro <<ConcreteProduct>> {
+    + enemy_type = "hammer_bro"
+  }
+  class BowserEntity <<ConcreteProduct>> {
+    + enemy_type = "bowser"
+    + enrage_ratio: float
+    + max_freezes: int = 2
+  }
+
+  abstract class ItemEntity <<Product>> {
+    + item_type: str = "item"
+    + effect: ItemEffect
+    + move_speed: float
+    --
+    + update(dt: float) : None
+    + on_wall_hit() : None
+    + on_floor_hit() : None
+  }
+
+  class Mushroom <<ConcreteProduct>> {
+    + item_type = "mushroom"
+  }
+  class LifeMushroom <<ConcreteProduct>> {
+    + item_type = "life_mushroom"
+  }
+  class FireFlower <<ConcreteProduct>> {
+    + item_type = "fire_flower"
+  }
+  class IceFlower <<ConcreteProduct>> {
+    + item_type = "ice_flower"
+  }
+  class Star <<ConcreteProduct>> {
+    + item_type = "star"
+  }
+  class CoinItem <<ConcreteProduct>> {
+    + item_type = "coin"
+  }
+}
+
+JsonLevelLoader ..> GameSession : supplies LevelData\n(EnemySpawn, ItemSpawn, block_contents)
+GameSession ..> EntityRegistry : create_enemy() / create_item()
+MarioRuleEngine ..> EntityRegistry : create_item() on block bump
+EntityRegistry ..> EnemyEntity : returns abstract EnemyEntity
+EntityRegistry ..> ItemEntity : returns abstract ItemEntity
+
+EnemyEntity <|-- Goomba
+EnemyEntity <|-- Koopa
+Koopa <|-- FlyKoopa
+EnemyEntity <|-- FireKoopa
+EnemyEntity <|-- Piranha
+EnemyEntity <|-- HammerBro
+EnemyEntity <|-- BowserEntity
+
+ItemEntity <|-- Mushroom
+ItemEntity <|-- LifeMushroom
+ItemEntity <|-- FireFlower
+ItemEntity <|-- IceFlower
+ItemEntity <|-- Star
+ItemEntity <|-- CoinItem
+@enduml

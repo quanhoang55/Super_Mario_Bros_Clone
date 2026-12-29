@@ -1,0 +1,6 @@
+{
+  "name": "Super Mario Bros. Clean Architecture",
+  "description": "Production-grade Super Mario Bros. 2D platformer in Python 3.12 and Pygame 2.6 with Clean Architecture, 4 GoF patterns, Bowser boss fight, and headless pytest suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
